@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Module 4: SEBI (SAST) Regulations, 2011 — Deep Master App (v3)</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.96);
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-input: #172033;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stats-pill .studied-count {
+      color: var(--green);
+    }
+
+    .stats-pill .star-count {
+      color: var(--amber);
+    }
+
+    .header-progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-progress-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .header-progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chapter-select {
+      flex: 0 1 290px;
+      min-width: 175px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .chapter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .study-card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .study-card.is-starred {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .study-card.is-mastered {
+      border-left: 3px solid var(--green);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .reg-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .chapter-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .mastered-badge {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .star-btn,
+    .master-btn {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn {
+      font-size: 1.05rem;
+    }
+
+    .star-btn.starred {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .master-btn.mastered {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .statutory-text {
+      margin: 10px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .collapsible-body {
+      margin-top: 10px;
+    }
+
+    .collapsible-body.collapsed {
+      display: none;
+    }
+
+    .toggle-details-btn {
+      margin-top: 10px;
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-label {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+    }
+
+    .detail-list li strong {
+      color: var(--text-primary);
+    }
+
+    .hinglish-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-left: 3.5px solid var(--teal);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+
+    .hinglish-box-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .cs-trap-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--amber);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .cs-trap-box strong {
+      color: var(--amber);
+    }
+
+    /* Flashcards Mode */
+    .slide-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-top-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .flashcard-recall-mask {
+      margin-top: 14px;
+      padding: 20px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card-elevated);
+      text-align: center;
+    }
+
+    .reveal-btn {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slide-nav-btn {
+      flex: 1;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-btn.primary {
+      background: var(--accent);
+      color: #04131f;
+      border-color: var(--accent);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Matrices */
+    .matrix-section-title {
+      margin: 18px 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .matrix-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    /* Scenario Quiz */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .reset-btn {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .reset-btn.active-filter {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .reset-btn.danger:hover {
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .scenario-box {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      margin: 10px 0 8px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-card-elevated);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 0.95rem; }
+      .study-card { padding: 13px; }
+      .card-title { font-size: 0.94rem; }
+      .stats-pill { font-size: 0.71rem; padding: 4px 10px; }
+      .chapter-select { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <div class="module-kicker">Module 4 • CS Professional Mastery • Takeover Code (v3)</div>
+          <h1>SEBI (SAST) Regulations, 2011 — Deep Master App (v3)</h1>
+          <div class="subtitle">Chapters I–VIII Complete Coverage • All Nuances Included • Super-Simple Everyday Hinglish Examples</div>
+        </div>
+        <div class="stats-pill" id="statsPill">
+          <span>20 Cards</span>
+          <span>•</span>
+          <span class="star-count">★ 0 Starred</span>
+          <span>•</span>
+          <span class="studied-count">✓ 0/20 Reviewed</span>
+          <span>•</span>
+          <span>Quiz 0/15</span>
+        </div>
+      </div>
+
+      <div class="header-progress-wrap">
+        <div class="header-progress-track">
+          <div class="header-progress-fill" id="headerProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="header-progress-label" id="headerProgressLabel">0% Reviewed</div>
+      </div>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search Reg. 3(1) 25%, Creeping 5%, Reg. 5A Delisting, Reg. 10 Exemptions, Escrow 1% cash, Reg. 29/31..."
+          aria-label="Search SEBI SAST regulations, thresholds, and Hinglish examples"
+        />
+        <select id="chapterSelect" class="chapter-select" aria-label="Filter by Chapter">
+          <option value="ALL">All Chapters (Ch. I–VIII • 20 Cards)</option>
+          <option value="CH_I">Ch. I: Preliminary &amp; Definitions (Reg. 1–2)</option>
+          <option value="CH_II">Ch. II: Open Offer Triggers, Price &amp; Exemptions (Reg. 3–11)</option>
+          <option value="CH_III">Ch. III: Open Offer Process, Escrow &amp; Withdrawal (Reg. 12–23)</option>
+          <option value="CH_IV">Ch. IV: Obligations of Target, Acquirer &amp; IDC (Reg. 24–27)</option>
+          <option value="CH_V">Ch. V: Disclosures &amp; Encumbrance Rules (Reg. 28–31)</option>
+          <option value="CH_VI_VIII">Ch. VI–VIII: Directions, Relaxations &amp; Penalties (Reg. 32–35)</option>
+        </select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Study Views">
+        <button type="button" class="tab-btn active" data-tab="CARDS">📚 Study Cards</button>
+        <button type="button" class="tab-btn" data-tab="STARRED">★ Starred</button>
+        <button type="button" class="tab-btn" data-tab="SLIDES">🗂️ Flashcards</button>
+        <button type="button" class="tab-btn" data-tab="MATRIX">📊 Matrices &amp; Timelines</button>
+        <button type="button" class="tab-btn" data-tab="QUIZ">🎯 Scenario MCQs</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sebi_sast_master_v3";
+
+      const defaultState = {
+        starred: [],
+        studied: [],
+        collapsed: [],
+        unreviewedOnly: false,
+        quizAnswers: {},
+        quizScore: 0,
+        slideIndex: 0,
+        slideRevealed: false,
+        shuffledOrder: null,
+        flashcardMastered: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            studied: Array.isArray(parsed.studied) ? parsed.studied : [],
+            collapsed: Array.isArray(parsed.collapsed) ? parsed.collapsed : [],
+            unreviewedOnly: Boolean(parsed.unreviewedOnly),
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            quizScore: typeof parsed.quizScore === "number" ? parsed.quizScore : 0,
+            slideIndex: typeof parsed.slideIndex === "number" ? parsed.slideIndex : 0,
+            slideRevealed: Boolean(parsed.slideRevealed),
+            shuffledOrder: Array.isArray(parsed.shuffledOrder) ? parsed.shuffledOrder : null,
+            flashcardMastered: Array.isArray(parsed.flashcardMastered) ? parsed.flashcardMastered : []
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      let state = loadState();
+      let activeTab = "CARDS";
+      let activeChapter = "ALL";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateHeaderStats();
+      }
+
+      /* =========================================================================
+         20 DEEP STUDY CARDS WITH EASY EVERYDAY HINGLISH EXAMPLES
+         ========================================================================= */
+      const cardsData = [
+        {
+          id: "sast-ch1-defs-core",
+          chapter: "CH_I",
+          regBadge: "Ch. I | Reg. 1 & Reg. 2(1)(a), (e), (q), (z)",
+          chapterTag: "Chapter I • Applicability & Core Takeover Definitions",
+          title: "Applicability, Acquirer, Control, Persons Acting in Concert (PAC) & Target Company [Reg. 1 & 2]",
+          statutoryText:
+            "SEBI (SAST) Regulations, 2011 apply to direct and indirect acquisition of shares, voting rights, or control over a listed Indian Target Company (excluding companies listed on the Innovators Growth Platform without public issue).",
+          bullets: [
+            "<strong>Reg. 2(1)(a) Acquirer:</strong> Any person who, directly or indirectly, acquires or agrees to acquire whether by himself, or through, or with Persons Acting in Concert (PAC), shares or voting rights in, or control over a Target Company.",
+            "<strong>Reg. 2(1)(e) Control (Qualitative + Quantitative):</strong> Includes the right to appoint majority of directors OR to control the management or policy decisions exercisable by a person or persons acting individually or in concert, directly or indirectly (including by virtue of shareholding, management rights, shareholders' agreements, or voting agreements). <em>Proviso:</em> A director or officer is NOT considered in control merely by holding that position.",
+            "<strong>Reg. 2(1)(q) Person Acting in Concert (PAC):</strong> Persons who, with a common objective or purpose of acquisition of shares/voting rights/control, pursuant to an agreement or understanding (formal or informal), directly or indirectly co-operate for acquisition. <strong>Deemed PACs (unless contrary established):</strong> (i) Company, its holding, subsidiary, and fellow subsidiaries; (ii) Mutual fund and its sponsor/trustee/AMC; (iii) Promoters and members of Promoter Group; (iv) Immediate relatives (spouse, parents, siblings, children of person or spouse); (v) AIF and its sponsor/manager; (vi) Collective Investment Scheme and its trustee/AMC; (vii) Merchant banker and its client (who is an acquirer).",
+            "<strong>Reg. 2(1)(z) Target Company:</strong> A company and includes a body corporate or corporation established under a Central, State or Provincial Act, whose shares are listed on a recognized stock exchange."
+          ],
+          hinglishExample:
+            "Maan lo tum aur tumhare 3 dost milkar ek listed company ('ChaiWala Ltd.') ko kharidne ka plan banate ho. Tumne 10% shares kharide aur teeno doston ne 6-6% shares kharide. Kyunki tum chaaron ka ek hi common plan hai, isliye SEBI tum sabko ek hi team — yaani 'Persons Acting in Concert (PAC)' [Reg. 2(1)(q)] — maane gi, aur tum sabke shares jod kar (10% + 18% = 28%) gina jaayega!",
+          csTrap:
+            "Immediate Relatives [Reg. 2(1)(l)] and Promoters/Promoter Group are DEEMED PACs under Reg. 2(1)(q)(2)—meaning SEBI presumes they act together unless they prove otherwise!"
+        },
+        {
+          id: "sast-ch1-trading-defs",
+          chapter: "CH_I",
+          regBadge: "Ch. I | Reg. 2(1)(h), (j), (p), (za), (ze)",
+          chapterTag: "Chapter I • Market, Valuation & Offer Timeline Definitions",
+          title: "Enterprise Value, Frequently Traded Shares, Offer Period, Tendering Period & VWAP [Reg. 2(1)]",
+          statutoryText:
+            "Regulation 2(1) defines crucial market and timeline metrics that govern whether a target's shares are liquid, how offer prices are computed, and when standstill obligations apply.",
+          bullets: [
+            "<strong>Reg. 2(1)(h) Enterprise Value:</strong> Value calculated as market capitalization of a company PLUS debt, minority interest, and preferred shares, MINUS total cash and cash equivalents.",
+            "<strong>Reg. 2(1)(j) Frequently Traded Shares:</strong> Shares of a Target Company in which the traded turnover on any stock exchange during the <strong>12 calendar months</strong> preceding the calendar month in which the Public Announcement (PA) is required to be made is <strong>at least 10% (≥10%)</strong> of the total number of shares of such class of the Target Company (adjusted for corporate actions like split/bonus).",
+            "<strong>Reg. 2(1)(p) Offer Period:</strong> Period between the date of entering into an agreement to acquire shares/voting rights/control (or date of Public Announcement) and the date on which payment of consideration to shareholders who have accepted the open offer is made, OR the date on which the open offer is withdrawn.",
+            "<strong>Reg. 2(1)(za) Tendering Period:</strong> The exact <strong>10 working days</strong> period within which shareholders may tender their shares in acceptance of an open offer.",
+            "<strong>Reg. 2(1)(ze) Volume Weighted Average Price (VWAP):</strong> Product of the number of equity shares traded on a stock exchange and the price of each equity share divided by the total number of equity shares traded on the stock exchange during the relevant period.",
+            "<strong>Reg. 2(1)(zf) Working Day:</strong> Means a working day of SEBI (Board)."
+          ],
+          hinglishExample:
+            "Don't confuse 'Offer Period' and 'Tendering Period'! 'Offer Period' [Reg. 2(1)(p)] poori shaadi ki taiyari se lekar vidaai tak ka time hai—yaani jis din deal sign hui tab se lekar jab tak public shareholders ke bank account mein paisa nahi pahunch jaata! Jabki 'Tendering Period' [Reg. 2(1)(za)] sirf woh 10 working days ki khidki hai jab public shareholders apne shares bechne ke liye submit kar sakte hain!",
+          csTrap:
+            "Frequently Traded Shares [Reg. 2(1)(j)] checks traded turnover over 12 CALENDAR MONTHS preceding the month of PA—and the threshold is ≥ 10% of total shares of that class!"
+        },
+        {
+          id: "sast-ch2-reg3-triggers",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 3(1), 3(2), 3(3) & 3(4)",
+          chapterTag: "Chapter II • Mandatory Open Offer Shareholding Triggers",
+          title: "Initial Trigger (25%), Creeping Acquisition (>5% per FY) & Individual Breach [Reg. 3]",
+          statutoryText:
+            "Regulation 3 mandates a Public Announcement of an Open Offer whenever an acquirer (with PACs) crosses the 25% initial threshold or acquires more than 5% additional voting rights in a single financial year.",
+          bullets: [
+            "<strong>Reg. 3(1) Initial 25% Trigger:</strong> No acquirer shall acquire shares or voting rights in a Target Company which (taken together with shares/voting rights, if any, held by him and by PACs with him) entitle them to exercise <strong>25% or more (≥25%)</strong> of the voting rights in such Target Company, unless the acquirer makes a Public Announcement of an Open Offer.",
+            "<strong>Reg. 3(2) Creeping Acquisition Limit (>5% in a FY):</strong> An acquirer who (together with PACs) already holds <strong>25% or more</strong> voting rights (but less than the maximum permissible non-public shareholding of <strong>75%</strong>) shall NOT acquire within any financial year additional shares or voting rights entitling them to exercise <strong>more than 5% (>5%)</strong> of the voting rights, unless an Open Offer is made! <strong>Gross Acquisition Rule:</strong> In computing the 5% limit, <strong>gross acquisitions alone are taken into account</strong> regardless of any intermittent fall in shareholding/voting rights (sales/disposals are NOT netted off—only dilution via fresh issue of shares by Target Company is adjusted).",
+            "<strong>Reg. 3(3) Individual Breach Rule:</strong> Acquisition of shares by ANY person within the meaning of Reg. 3(1) and 3(2) shall attract the obligation to make an Open Offer even if the aggregate shareholding of the acquirer and PACs remains within the limit, if the <strong>individual shareholding</strong> of such person crosses <strong>25%</strong> or increases by <strong>more than 5%</strong> in a financial year!",
+            "<strong>Reg. 3(4) Convertible Securities & Depository Receipts:</strong> Conversion of convertible securities into equity shares triggers Open Offer on the date of conversion; GDRs/ADRs trigger Open Offer ONLY when converted into equity shares carrying voting rights."
+          ],
+          hinglishExample:
+            "Creeping Acquisition [Reg. 3(2)] ka ek bahut famous trap dekho: Maan lo Promoter ke paas April mein 40% shares the. June mein usne 4% shares kharide (total 44%), August mein 3% shares bech diye (total 41%), aur November mein 2% shares aur kharid liye (total 43%). Promoter bolega—'Mera total toh sirf 40% se 43% (3%) badha!' SEBI bolegi—'Nahi bhai! Becha hua 3% minus nahi hoga—tumne saal bhar mein total 4% + 2% = 6% kharida hai (Gross basis), jo 5% se zyada hai—ab Open Offer lao!'",
+          csTrap:
+            "Under Reg. 3(2) Explanation (i), sales/disposals during the financial year are NEVER netted off against purchases when calculating the 5% creeping acquisition limit—only gross purchases count!"
+        },
+        {
+          id: "sast-ch2-reg4-control",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 4",
+          chapterTag: "Chapter II • Acquisition of Control Trigger",
+          title: "Acquisition of Control Irrespective of Shareholding Percentage [Reg. 4]",
+          statutoryText:
+            "Regulation 4 triggers a mandatory Open Offer whenever an acquirer acquires, directly or indirectly, control over a Target Company, even if zero shares or less than 25% shares are acquired.",
+          bullets: [
+            "<strong>Reg. 4 Core Mandate:</strong> Irrespective of acquisition or holding of shares or voting rights in a Target Company, no acquirer shall acquire, directly or indirectly, <strong>control</strong> over such Target Company unless the acquirer makes a Public Announcement of an Open Offer.",
+            "<strong>Veto Rights vs. Protective Rights (*Subhkam Ventures* Principle):</strong> Affirmative voting rights / veto rights merely meant to protect a financial investor's investment (e.g., blocking changes in capital structure, winding up, or M&A) do NOT amount to 'control', whereas proactive rights to appoint majority directors or dictate day-to-day business policy trigger Reg. 4.",
+            "<strong>Change from Joint Control to Sole Control:</strong> Transitioning from joint control with co-promoters to sole control (e.g., on exit of a co-promoter) can also trigger Reg. 4 unless covered under a specific Reg. 10 exemption."
+          ],
+          hinglishExample:
+            "Maan lo ek investor ne company ke sirf 8% shares kharide (jo 25% se kaafi kam hain), LEKIN shareholders' agreement mein likhwa liya ki company ke 7 mein se 4 directors wahi appoint karega aur CEO bhi wahi chunega! Chahe shares sirf 8% hon, company ki steering wheel ('Control') uske haath mein aa gayi hai—isliye Reg. 4 ke तहत Open Offer dena compulsory hai!",
+          csTrap:
+            "Regulation 4 is completely independent of shareholding percentage: even a 0% or 5% acquisition triggers an Open Offer if management/board control is acquired!"
+        },
+        {
+          id: "sast-ch2-reg5-indirect",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 5(1) & Reg. 5(2)",
+          chapterTag: "Chapter II • Indirect Acquisition vs. Deemed Direct Acquisition",
+          title: "Indirect Acquisition & Deemed Direct Acquisition (>80% Threshold) [Reg. 5]",
+          statutoryText:
+            "Regulation 5 prevents acquirers from bypassing the Takeover Code by acquiring an unlisted holding company or foreign parent that controls an Indian listed Target Company.",
+          bullets: [
+            "<strong>Reg. 5(1) Indirect Acquisition:</strong> Acquisition of shares/voting rights in, or control over, any company or other entity (Indian or foreign, listed or unlisted) that would enable any person and PACs to exercise or direct the exercise of such percentage of voting rights in, or control over, a listed Target Company that would otherwise attract Reg. 3 or Reg. 4.",
+            "<strong>Reg. 5(2) Deemed Direct Acquisition (>80% Rule):</strong> An indirect acquisition is treated as a <strong>DEEMED DIRECT ACQUISITION</strong> if the proportionate net asset value, sales turnover, OR market capitalization of the Indian listed Target Company as a percentage of the consolidated net asset value, sales turnover, OR enterprise value of the entity/business being acquired is <strong>in excess of 80% (>80%)</strong> on the basis of the most recent audited annual financial statements!",
+            "<strong>Crucial Practical Differences (Reg. 5(1) vs. Reg. 5(2)):</strong> (1) <strong>PA Timing:</strong> In Deemed Direct Acquisition [5(2)], PA must be made on the <strong>same working day</strong> as primary agreement (just like direct acquisition); in normal Indirect Acquisition [5(1)], PA may be made within <strong>4 working days</strong> of earlier of primary agreement date or public announcement of primary acquisition; (2) <strong>10% Interest Adjustment:</strong> In normal Indirect Acquisition [5(1)], Offer Price must be enhanced by <strong>10% p.a.</strong> for the period between the date of primary acquisition agreement and the date of Detailed Public Statement (DPS)."
+          ],
+          hinglishExample:
+            "Socho ek foreign company 'Global Parent' ke paas India ki listed company 'Desi Ltd.' ke 60% shares hain. Agar tumne Global Parent ko kharid liya, toh bina Desi Ltd. ka ek bhi share directly kharide tum Desi Ltd. ke maalik ban gaye—yeh hai 'Indirect Acquisition' [Reg. 5(1)]! Aur agar Global Parent ki poori business value mein se 85% (>80%) hissa akeli Desi Ltd. ka hi hai, toh SEBI bolegi—'Yeh toh seedha-seedha Desi Ltd. hi kharidna hua!', aur isse 'Deemed Direct Acquisition' [Reg. 5(2)] maan kar usi din PA karwayegi!",
+          csTrap:
+            "Look carefully at the denominator in Reg. 5(2): Market Capitalization of the Target Company is compared against ENTERPRISE VALUE (not market cap) of the entity being acquired—and crossing >80% on ANY ONE of NAV, Sales Turnover, or Market Cap/EV triggers Deemed Direct Acquisition!"
+        },
+        {
+          id: "sast-ch2-reg5a-delisting",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 5A & SCRR Rule 19A",
+          chapterTag: "Chapter II • Composite Delisting Offer & Minimum Public Shareholding (MPS)",
+          title: "Composite Open Offer + Delisting Offer & MPS Restoration [Reg. 5A]",
+          statutoryText:
+            "Regulation 5A allows an acquirer triggering a mandatory Open Offer to simultaneously attempt Delisting of the Target Company, with an automatic fallback to Open Offer if delisting fails.",
+          bullets: [
+            "<strong>Reg. 5A(1) Upfront Declaration:</strong> Where an acquirer is required to make an Open Offer under Reg. 3, 4, or 5, he may simultaneously make a <strong>Delisting Offer</strong> under SEBI (Delisting of Equity Shares) Regulations, 2021, PROVIDED he declares his intention upfront in the Public Announcement (PA) and Detailed Public Statement (DPS).",
+            "<strong>Dual Pricing (Indicative Price vs. Floor Price):</strong> The acquirer states both the <strong>Open Offer Price</strong> (computed under Reg. 8) and an <strong>Indicative Price</strong> (which must be higher than the Open Offer Price) for delisting.",
+            "<strong>Success vs. Failure Outcome:</strong> (a) If valid bids take acquirer's shareholding to <strong>90% or more</strong> (delisting succeeds) -> all tendering public shareholders get the discovered delisting price (or Indicative Price) and the company gets delisted; (b) If delisting FAILS (90% not reached or acquirer rejects discovered price) -> the offer <strong>automatically converts back into a mandatory Open Offer</strong> at the Open Offer Price, and shareholders get an extra <strong>5 working days</strong> to tender or withdraw shares!",
+            "<strong>MPS Breach & 12-Month Restoration [Reg. 7(4) & SCRR Rule 19A]:</strong> If a normal Open Offer (without delisting) pushes public shareholding below <strong>25% (Minimum Public Shareholding)</strong>, the acquirer must bring public shareholding back to 25% within <strong>12 MONTHS</strong> (and cannot make a voluntary delisting offer for 12 months from completion of Open Offer)."
+          ],
+          hinglishExample:
+            "Pehle rule yeh tha ki company kharidne ke baad pehle 26% Open Offer laao, phir 1 saal ruko, aur phir Delisting laao—double kharcha aur double time! Ab Reg. 5A ke तहत Acquirer ek hi baar mein 'Combo Offer' la sakta hai: agar 90% shares mil gaye toh company seedha Delist ho jaayegi, aur agar 90% nahi mile toh offer cancel nahi hoga—automatically normal Open Offer ban jaayega!",
+          csTrap:
+            "If an acquirer crosses 75% shareholding (breaching 25% MPS) via a normal Open Offer, he gets 12 MONTHS under SCRR Rule 19A to restore public shareholding to 25%, and is barred from making a voluntary delisting offer during those 12 months!"
+        },
+        {
+          id: "sast-ch2-reg6-7-voluntary-size",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 6 & Reg. 7",
+          chapterTag: "Chapter II • Voluntary Open Offer & Minimum Offer Size Rules",
+          title: "Voluntary Open Offer Conditions [Reg. 6] & Minimum Offer Size (26% vs. 10%) [Reg. 7]",
+          statutoryText:
+            "Regulation 6 enables an existing 25%+ shareholder to consolidate holding voluntarily via a smaller 10% Open Offer, while Regulation 7 mandates a minimum 26% offer size for all mandatory Open Offers.",
+          bullets: [
+            "<strong>Reg. 6 Voluntary Open Offer — 4 Strict Conditions:</strong> (1) Acquirer (together with PACs) must already hold <strong>25% or more</strong> shares/voting rights in the Target Company; (2) Neither acquirer nor PACs has acquired any shares of Target Company during the preceding <strong>52 WEEKS</strong> without attracting an Open Offer (except bonus/rights/exempted inter-se); (3) During the offer period, acquirer/PACs shall NOT acquire any shares except under the Open Offer; (4) Post-offer shareholding cannot exceed the maximum permissible non-public shareholding (<strong>75%</strong>), AND acquirer/PACs shall <strong>NOT acquire any shares for 6 MONTHS</strong> after completion of Voluntary Open Offer (except another Voluntary Open Offer or Competing Offer).",
+            "<strong>Reg. 7(1) Mandatory Open Offer Size (26%):</strong> Minimum <strong>26% of Total Shares</strong> of the Target Company as of the <strong>10th working day from the closure of the tendering period</strong> (taking into account all potential increases in total shares—such as pending ESOPs/warrants/convertibles—contemplated as on that 10th working day).",
+            "<strong>Reg. 7(2) Voluntary Open Offer Size (10%):</strong> Minimum <strong>10% of Total Shares</strong> of the Target Company, and maximum such number of shares as would not result in total shareholding exceeding 75%.",
+            "<strong>Reg. 7(3) Proportionate Acceptance:</strong> If shares tendered by public shareholders exceed the Open Offer size, the acquirer must accept shares from all tendering shareholders on a <strong>proportionate basis</strong>."
+          ],
+          hinglishExample:
+            "Maan lo ek Promoter ke paas pehle se 52% shares hain aur woh 62% tak jaana chahta hai. Agar woh market se ek hi saal mein 10% kharidega toh 5% creeping limit toot jaayegi aur 26% ka bada Open Offer dena padega! Isse bachne ke liye woh Reg. 6 ka 'Voluntary Open Offer' la sakta hai—jismein sirf 10% ka chhota Open Offer dena padega, bas shart yeh hai ki pichhle 52 hafton (1 saal) mein usne koi share na kharida ho aur offer ke baad agle 6 mahine tak koi share na kharide!",
+          csTrap:
+            "Offer size of 26% [Reg. 7(1)] is calculated on Total Shares as of the 10th WORKING DAY FROM THE CLOSURE OF THE TENDERING PERIOD (not on the date of PA)—so any warrants/convertibles maturing up to that 10th working day are included in the denominator!"
+        },
+        {
+          id: "sast-ch2-reg8-9-price-payment",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 8 & Reg. 9",
+          chapterTag: "Chapter II • Offer Price Valuation Formulas & Modes of Payment",
+          title: "Open Offer Price Calculation [Reg. 8] & Permitted Modes of Payment [Reg. 9]",
+          statutoryText:
+            "Regulation 8 ensures public shareholders receive at least the highest benchmark price paid by the acquirer or reflected in market trading, while Regulation 9 specifies cash and non-cash payment modes.",
+          bullets: [
+            "<strong>Reg. 8(2) Direct Acquisition — Frequently Traded Shares (Highest of 4):</strong> (a) Highest negotiated price per share under the agreement triggering the Open Offer; (b) Volume-Weighted Average Price (VWAP) paid/payable by acquirer/PACs during the <strong>52 weeks</strong> immediately preceding PA date; (c) Highest price paid/payable by acquirer/PACs during the <strong>26 weeks</strong> immediately preceding PA date; (d) VWAP of such shares on the stock exchange (where maximum volume was recorded) during the <strong>60 trading days</strong> immediately preceding PA date.",
+            "<strong>Reg. 8(2)(e) Infrequently Traded Shares:</strong> Where shares are infrequently traded (<10% turnover in 12 months), instead of 60-trading-day VWAP, price is determined by acquirer and Manager to Open Offer taking into account valuation parameters including <strong>book value, comparable trading multiples, and other customary parameters</strong> (SEBI may require independent Registered Valuer / Merchant Banker / CA valuation).",
+            "<strong>Reg. 8(3) & 8(4) Indirect Acquisition Pricing:</strong> Includes highest negotiated price + 52-week VWAP + 26-week high + 60-trading-day VWAP (if frequently traded) + per-share value computed for Target Company in the primary acquisition—<strong>PLUS 10% p.a. interest</strong> from primary agreement date to DPS date (for non-deemed indirect acquisitions under Reg. 5(1)).",
+            "<strong>Reg. 8(10) Price Adjustment Rule:</strong> If acquirer/PACs acquire any shares during the Offer Period at a price HIGHER than the Offer Price, the Offer Price automatically stands revised upward to that highest price! Also, NO shares can be acquired during the last <strong>3 working days</strong> prior to commencement of the Tendering Period.",
+            "<strong>Reg. 9 Modes of Payment:</strong> (a) Cash; (b) Issue, exchange or transfer of listed shares in equity share capital of acquirer/PAC; (c) Issue, exchange or transfer of listed secured debt instruments (rating not inferior to investment grade); (d) Issue, exchange or transfer of convertible debt securities entitling holder to acquire listed shares; or (e) Combination of above. <strong>Mandatory Cash Option [Reg. 9(5)]:</strong> If acquirer/PACs acquired >10% voting rights for cash during preceding 52 weeks, public shareholders MUST be given an option to receive payment in <strong>100% CASH</strong>!"
+          ],
+          hinglishExample:
+            "Offer Price [Reg. 8] ka rule bilkul fair hai: Agar tumne promoter se deal mein ₹500 per share diye, aur pichhle 60 trading days ka market average ₹460 tha, toh public ko bhi kam se kam ₹500 hi dene padenge ('Highest of all benchmarks')! Aur agar offer chalne ke dauran tumne kisi ek shareholder ko ₹520 de diye, toh poore Open Offer ka price sabke liye ₹520 ho jaayega!",
+          csTrap:
+            "Note the exact periods in Reg. 8(2): 52 weeks = VWAP paid by acquirer; 26 weeks = HIGHEST price paid by acquirer; 60 trading days = market VWAP on stock exchange!"
+        },
+        {
+          id: "sast-ch2-reg10-exemptions-part1",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 10(1)(a), (b), (c)",
+          chapterTag: "Chapter II • Automatic Open Offer Exemptions (Part 1: Inter-Se, Ordinary Course & Pledge)",
+          title: "Inter-Se Transfers (125% Cap), Ordinary Course of Business & Bank Pledge Invocation [Reg. 10(1)(a)–(c)]",
+          statutoryText:
+            "Regulation 10(1) grants automatic exemption from making an Open Offer for specified categories of transfers, subject to strict pre-conditions, pricing caps, and prior/post disclosures.",
+          bullets: [
+            "<strong>Reg. 10(1)(a) Inter-Se Transfers (5 Sub-Categories):</strong> Transfers amongst: (i) <strong>Immediate relatives</strong>; (ii) Persons named as <strong>Promoters in shareholding pattern filed for not less than 3 YEARS</strong> prior to proposed acquisition; (iii) Company, its subsidiaries, its holding company, fellow subsidiaries, and persons holding ≥50% equity; (iv) Persons acting in concert (PACs) for not less than 3 years prior to proposed acquisition and disclosed as such; (v) Shareholders of a Target Company who have been PACs for ≥3 years and a company in which they hold ≥50%. <strong>2 Strict Conditions for Reg. 10(1)(a):</strong> (1) Acquisition price shall <strong>NOT exceed 125% (i.e., >25% higher)</strong> of the 60-trading-day VWAP (for frequently traded shares); AND (2) Acquirer must give <strong>prior intimation to Stock Exchanges at least 4 WORKING DAYS</strong> before proposed acquisition [Reg. 10(5)] + post-acquisition report within <strong>4 working days</strong> [Reg. 10(6)] + report to SEBI within <strong>21 working days</strong> [Reg. 10(7)].",
+            "<strong>Reg. 10(1)(b) Acquisition in Ordinary Course of Business:</strong> By (i) Underwriter registered with SEBI; (ii) Stock broker registered with SEBI on behalf of client; (iii) Merchant banker acting as stabilizing agent (Green Shoe Option); (iv) Market maker; (v) Scheduled Commercial Bank acting as escrow agent; (vi) Invocation of pledge by Scheduled Commercial Banks or Public Financial Institutions (PFIs) as pledgee [Reg. 10(1)(c)].",
+            "<strong>Reg. 10(1)(c) Invocation of Pledge Trap:</strong> Exemption applies <strong>ONLY to Scheduled Commercial Banks and Public Financial Institutions (PFIs)</strong>—an <strong>NBFC</strong> or private lender invoking a pledge and crossing 25% MUST make a mandatory Open Offer!"
+          ],
+          hinglishExample:
+            "Maan lo ek family business mein father apne bete ko 30% shares transfer kar rahe hain (ya 3 saal se saath chal rahe do promoters aapas mein shares transfer kar rahe hain). Yeh 'Inter-se Transfer' [Reg. 10(1)(a)] hai—Open Offer nahi dena padega! Lekin 2 shartein hain: (1) Transfer karne se kam se kam 4 working days pehle Stock Exchange ko batana padega; aur (2) Share price pichhle 60 trading days ke average price se 25% se zyada (125% cap) nahi ho sakta!",
+          csTrap:
+            "Classic CS Exam Trap: Invocation of pledge exemption under Reg. 10(1)(c) is available ONLY to Scheduled Commercial Banks and PFIs—NOT to NBFCs, Mutual Funds, or AIFs!"
+        },
+        {
+          id: "sast-ch2-reg10-11-exemptions-part2",
+          chapter: "CH_II",
+          regBadge: "Ch. II | Reg. 10(1)(d)–(j), 10(4) & Reg. 11",
+          chapterTag: "Chapter II • Automatic Exemptions (Part 2: NCLT Schemes, IBC, Rights, Buy-Back) & SEBI Exemption",
+          title: "NCLT Mergers, IBC Resolution Plans, Rights Issue, Buy-Back 90-Day Rule & Reg. 11 Exemption [Reg. 10 & 11]",
+          statutoryText:
+            "Regulations 10(1)(d)–(j), 10(4), and 11 cover court/tribunal schemes, IBC insolvency plans, passive breaches via rights/buy-back, and case-specific exemptions granted by SEBI.",
+          bullets: [
+            "<strong>Reg. 10(1)(d) Schemes of Arrangement (NCLT):</strong> (i) Scheme directly involving the Target Company pursuant to NCLT/court order; (ii) Scheme NOT directly involving Target Company (e.g., merger of two holding companies) is exempt ONLY IF: (A) Cash and cash equivalents are <strong>less than 25% (<25%)</strong> of total consideration, AND (B) Post-scheme, persons holding ≥33% voting rights in the combined entity are the same persons who held majority voting rights in the transferor/transferee entity!",
+            "<strong>Reg. 10(1)(da) IBC Resolution Plan:</strong> Acquisition pursuant to a Resolution Plan approved under <strong>Section 31 of the Insolvency and Bankruptcy Code, 2016 (IBC)</strong> is automatically exempt from Open Offer.",
+            "<strong>Reg. 10(1)(e)–(j) Other Automatic Exemptions:</strong> Acquisition under SARFAESI Act; Delisting offer under SEBI Delisting Regulations; Transmission, succession, or inheritance; Conversion of debt into equity under RBI Strategic Debt Restructuring / Resolution Framework; Increase in voting rights upon forfeiture of shares.",
+            "<strong>Reg. 10(4)(a) & (b) Rights Issue Exemption:</strong> Increase in voting rights pursuant to a Rights Issue is exempt up to pro-rata entitlement, AND beyond entitlement provided (i) acquirer has not renounced any entitlements, and (ii) offer price in Rights Issue is not higher than ex-rights price.",
+            "<strong>Reg. 10(4)(c) Buy-Back Passive Breach (90-Day Rule):</strong> Where a shareholder's voting rights cross 25% or 5% creeping limit purely due to a <strong>Buy-Back of shares</strong> by the Target Company (without acquiring a single new share), it is exempt ONLY IF the shareholder reduces shareholding below the threshold within <strong>90 DAYS</strong> from closure of the buy-back offer (unless a Special Resolution via Postal Ballot was passed by shareholders approving the specific increase).",
+            "<strong>Reg. 11 SEBI Specific Exemption:</strong> SEBI may grant exemption from Open Offer (or relax strict procedural compliance) on an application by acquirer supported by duly sworn affidavit and non-refundable fee of <strong>₹5,00,000</strong> (SEBI may refer to Takeover Panel)."
+          ],
+          hinglishExample:
+            "Buy-Back Passive Breach [Reg. 10(4)(c)] ko aise samjho: Maan lo tumhare paas company ke 23% shares hain. Tumne ek bhi naya share nahi kharida, lekin company ne baaki public se shares Buy-Back karke cancel kar diye—jisse tumhara hissa automatically badh kar 26% ho gaya! Ab tumhe Open Offer nahi dena padega, BAS 90 DIN ke andar apna extra 1%+ hissa bech kar wapas 25% ke neeche laana hoga (ya pehle se shareholders ka Special Resolution pass karwana hoga)!",
+          csTrap:
+            "Remember the exact 90-DAY deadline in Reg. 10(4)(c) to pare down passive excess shareholding caused by a Buy-Back, and the non-refundable application fee of ₹5,00,000 for a specific exemption under Reg. 11!"
+        },
+        {
+          id: "sast-ch3-reg12-16-timelines",
+          chapter: "CH_III",
+          regBadge: "Ch. III | Reg. 12, 13, 14, 15 & 16",
+          chapterTag: "Chapter III • Open Offer Launch Sequence & Statutory Filings",
+          title: "Merchant Banker Appointment & Step-by-Step Timeline: PA -> DPS -> DLOF -> LOF [Reg. 12 to 16]",
+          statutoryText:
+            "Chapter III lays down a strict, clockwork timeline starting from appointment of a Category I Merchant Banker before the Public Announcement through dispatch of the Letter of Offer.",
+          bullets: [
+            "<strong>Reg. 12 Manager to the Open Offer:</strong> Prior to making a Public Announcement, the acquirer MUST appoint a <strong>Category I Merchant Banker</strong> registered with SEBI (who is NOT an associate of the acquirer).",
+            "<strong>Reg. 13 & 14(1) Public Announcement (PA):</strong> Made on the <strong>SAME WORKING DAY</strong> as agreeing to acquire shares/voting rights/control (or on date of board resolution for preferential allotment, or within 4 working days for Reg. 5(1) indirect acquisition). Sent to all Stock Exchanges where Target is listed; copy sent to SEBI and Target Company at its Registered Office within <strong>1 working day</strong> of PA.",
+            "<strong>Reg. 13(4) & 14(3) Detailed Public Statement (DPS):</strong> Published within <strong>5 WORKING DAYS</strong> from date of PA in all editions of: (i) 1 English national daily; (ii) 1 Hindi national daily; and (iii) 1 regional language daily at the place where Registered Office of Target Company is situated (and at place of stock exchange with max trading volume). Copy sent simultaneously to SEBI, Stock Exchanges & Target Company.",
+            "<strong>Reg. 16(1) Draft Letter of Offer (DLOF):</strong> Filed by Manager to Open Offer with SEBI within <strong>5 WORKING DAYS</strong> from date of publication of DPS, along with non-refundable SEBI filing fee (scaled by offer size).",
+            "<strong>Reg. 16(4) & 18(1) SEBI Observations & Final Letter of Offer (LOF):</strong> SEBI gives comments on DLOF within <strong>15 WORKING DAYS</strong> of receipt (extended if clarifications sought). Within <strong>7 WORKING DAYS</strong> from receipt of SEBI comments (or expiry of 15 working days if no comments), Manager dispatches final <strong>Letter of Offer (LOF)</strong> to all public shareholders on Identified Date (10th working day prior to commencement of tendering period)."
+          ],
+          hinglishExample:
+            "Open Offer ki dates ko ek seedhi line mein yaad rakho: Deal sign hui = Usi din PA [Reg. 13] -> 5 working days mein akhbar mein DPS [Reg. 14] -> 5 working days mein SEBI ko DLOF [Reg. 16] -> 15 working days mein SEBI ke comments -> 7 working days mein shareholders ko final Letter of Offer (LOF)!",
+          csTrap:
+            "PA -> DPS = 5 working days; DPS -> DLOF = 5 working days; SEBI comments = 15 working days; SEBI comments -> LOF dispatch = 7 working days!"
+        },
+        {
+          id: "sast-ch3-reg17-escrow",
+          chapter: "CH_III",
+          regBadge: "Ch. III | Reg. 17",
+          chapterTag: "Chapter III • Escrow Account Slabs, 1% Mandatory Cash & Forfeiture Split",
+          title: "Escrow Account Deposit Slabs, Mandatory 1% Cash Rule & Forfeiture Distribution [Reg. 17]",
+          statutoryText:
+            "Regulation 17 requires the acquirer to lock in security in an Escrow Account at least 2 working days prior to the Detailed Public Statement to guarantee payment to public shareholders.",
+          bullets: [
+            "<strong>Reg. 17(1) Escrow Deposit Slabs (At least 2 Working Days Before DPS):</strong> (a) On the first <strong>₹500 Crores</strong> of consideration payable under Open Offer: <strong>25%</strong> of consideration; (b) On the balance consideration <strong>above ₹500 Crores</strong>: an additional <strong>10%</strong> of balance consideration. (Note: For conditional offers subject to minimum level of acceptance, 100% of consideration payable on minimum acceptance level or 50% of total consideration, whichever is higher).",
+            "<strong>Reg. 17(2)–(4) Permitted Forms & MANDATORY 1% CASH RULE:</strong> Escrow may be maintained in: (a) Cash deposited with a Scheduled Commercial Bank; (b) Bank Guarantee issued by a Scheduled Commercial Bank (valid up to 30 days after payment completion); or (c) Deposit of frequently traded & freely transferable equity shares/other securities with appropriate margin. <strong>MANDATORY 1% CASH RULE [Reg. 17(4)]:</strong> Even where the escrow consists of a Bank Guarantee or approved securities, the acquirer MUST deposit in <strong>CASH at least 1% of the total consideration payable</strong> under the Open Offer!",
+            "<strong>Reg. 17(10) Release of Escrow:</strong> Escrow amount is released only after completion of all Open Offer obligations (or upon valid withdrawal under Reg. 23), and any remaining balance after payment to shareholders is released after <strong>30 DAYS</strong> from completion of payment.",
+            "<strong>Reg. 17(10)(e) Forfeiture on Acquirer Default (Exact 1/3rd Split):</strong> If the acquirer fails to fulfill obligations under the Regulations, SEBI directs forfeiture of the Escrow Account, distributed equally in <strong>three parts</strong>: (i) <strong>1/3rd</strong> to the Target Company; (ii) <strong>1/3rd</strong> to the Investor Protection and Education Fund (IPEF) of SEBI; and (iii) <strong>1/3rd</strong> distributed pro-rata to the shareholders who accepted the Open Offer!"
+          ],
+          hinglishExample:
+            "Escrow Account [Reg. 17] bilkul advance token money ki tarah hai taaki acquirer baad mein bhaag na jaaye! Agar Open Offer ₹600 Crore ka hai, toh pehle ₹500 Cr par 25% (₹125 Cr) + agle ₹100 Cr par 10% (₹10 Cr) = ₹135 Cr escrow mein rakhne honge! Aur chahe tum poora Bank Guarantee hi kyun na do, kam se kam 1% (₹6 Cr) toh CASH mein jama karna hi padega! Agar acquirer dhokha dekar bhaag gaya, toh yeh paisa 3 barabar hisson (1/3rd Target Co., 1/3rd SEBI IPEF, aur 1/3rd bechare shareholders) mein baant diya jaata hai!",
+          csTrap:
+            "Two super-tested numbers in Reg. 17: (1) Mandatory minimum CASH deposit = 1% of total consideration even when Bank Guarantee/securities are furnished; (2) Forfeited escrow is split 1/3rd Target Co. : 1/3rd IPEF : 1/3rd Accepting Shareholders!"
+        },
+        {
+          id: "sast-ch3-reg18-19-tendering",
+          chapter: "CH_III",
+          regBadge: "Ch. III | Reg. 18 & Reg. 19",
+          chapterTag: "Chapter III • Tendering Period, Upward Revision, Payment & Conditional Offer",
+          title: "Tendering Period (10 Working Days), Upward Revision, Payment Timeline & Conditional Offer [Reg. 18 & 19]",
+          statutoryText:
+            "Regulations 18 and 19 govern the opening and closing of the Tendering Period, upward price/size revisions, 10-working-day payment settlement, and conditional offers.",
+          bullets: [
+            "<strong>Reg. 18(8) Tendering Period Window:</strong> Opens not later than <strong>12 working days</strong> from receipt of SEBI comments on DLOF, and remains open for exactly <strong>10 WORKING DAYS</strong>.",
+            "<strong>Reg. 18(4) & (5) Upward Revision of Offer Price / Size:</strong> Acquirer may revise Offer Price or Offer Size <strong>UPWARD ONLY</strong> at any time up to <strong>1 WORKING DAY prior to the commencement of the Tendering Period</strong> (requires proportionate top-up in Escrow Account before announcement + newspaper notice).",
+            "<strong>Reg. 18(9) & (10) Payment of Consideration (10 Working Days):</strong> Within <strong>10 WORKING DAYS</strong> from the closure of the Tendering Period, the acquirer must complete all requirements relating to the Open Offer including payment of consideration to shareholders whose shares are accepted (via Special Escrow Account). If delayed beyond 10 working days (even with SEBI extension), acquirer must pay simple interest @ <strong>10% p.a.</strong> for the delay period!",
+            "<strong>Reg. 19 Conditional Offer:</strong> An acquirer may make an Open Offer conditional as to a <strong>minimum level of acceptance</strong>; however, if the open offer is pursuant to an agreement, the agreement must also contain a condition that if minimum acceptance is not received, the acquirer will NOT acquire any shares under the agreement either!"
+          ],
+          hinglishExample:
+            "Tendering Period [Reg. 18] sirf 10 working days ke liye khulta hai. Agar acquirer ko apna Offer Price badhana hai ('Upward Revision'), toh khidki khulne se kam se kam 1 working day pehle badha sakta hai (ghata kabhi nahi sakta!). Aur khidki band hone ke 10 working days ke andar har shareholder ke bank account mein paisa pahunch jaana chahiye—warna 10% p.a. ka interest lagega!",
+          csTrap:
+            "Upward revision of Offer Price or Offer Size under Reg. 18(4) is permitted ONLY up to 1 WORKING DAY prior to commencement of the Tendering Period—once tendering starts, price/size cannot be revised!"
+        },
+        {
+          id: "sast-ch3-reg20-23-competing-withdrawal",
+          chapter: "CH_III",
+          regBadge: "Ch. III | Reg. 20, 21, 22 & 23",
+          chapterTag: "Chapter III • Competing Offer, Completion & Strict Withdrawal Grounds",
+          title: "Competing Offer (15 Working Days) [Reg. 20] & Narrow Grounds for Withdrawal of Open Offer [Reg. 23]",
+          statutoryText:
+            "Regulation 20 allows a rival bidder to launch a Competing Offer within 15 working days of the first DPS, while Regulation 23 strictly prohibits withdrawal of an Open Offer except on 4 narrow statutory grounds.",
+          bullets: [
+            "<strong>Reg. 20 Competing Offer Rules:</strong> (1) Any person other than original acquirer/PACs may make a Public Announcement of a <strong>Competing Offer within 15 WORKING DAYS</strong> of the date of the Detailed Public Statement (DPS) made by the first acquirer; (2) A competing offer is NOT treated as a 'Voluntary Open Offer'—its offer size MUST be at least such number of shares which, when taken together with existing holding of competing acquirer/PACs, equals the post-offer shareholding aimed at by the first acquirer; (3) Once a competing offer is made, tendering periods of BOTH offers are aligned to close on the <strong>same date</strong>, and BOTH acquirers may revise their offer prices upward up to 1 working day before tendering opens; (4) No further competing offer can be made after expiry of 15 working days from the first DPS.",
+            "<strong>Reg. 21 & 22 Payment Mode & Completion of Acquisition:</strong> Acquirer shall NOT complete the underlying share purchase agreement triggering the Open Offer until expiry of the Offer Period—<strong>EXCEPT</strong> where the acquirer deposits <strong>100% of the consideration payable in CASH in the Escrow Account</strong> and <strong>21 working days</strong> have elapsed from the date of DPS [Reg. 22(2)]!",
+            "<strong>Reg. 23(1) Withdrawal of Open Offer (Strictly Prohibited Except 4 Grounds):</strong> An Open Offer once made CANNOT be withdrawn except in 4 narrow circumstances: (a) <strong>Statutory approvals</strong> required for the Open Offer or underlying acquisition have been finally refused (provided such approvals were disclosed in PA and DPS); (b) The acquirer, being a <strong>natural person, has died</strong>; (c) Any condition stipulated in the agreement for acquisition attracting the obligation to make the Open Offer is not met for reasons <strong>outside the reasonable control of the acquirer</strong> (and disclosed in PA and DPS); or (d) Such circumstances as in the opinion of SEBI merit withdrawal (*Nirma Industries* principle: economic unviability, market crash, or discovering fraud in Target Company after PA is NOT a ground for withdrawal!).",
+            "<strong>Reg. 23(2) Post-Withdrawal Disclosure:</strong> Within <strong>2 working days</strong> of withdrawal, Manager must publish public announcement of withdrawal in the same newspapers where DPS was published and inform SEBI, Stock Exchanges & Target Company."
+          ],
+          hinglishExample:
+            "Ek baar Open Offer ka Public Announcement kar diya, toh acquirer 'Mujhe ab deal mehengi lag rahi hai' ya 'Company mein purana loss nikal aaya' bolkar peeche nahi hat sakta [Reg. 23]! Sirf 4 majbooriyon mein offer withdraw ho sakta hai: (1) Govt/CCI/RBI ki statutory approval refuse ho jaaye; (2) Akela individual buyer mar jaaye; (3) Agreement ki koi pre-disclosed condition acquirer ke control ke bahar fail ho jaaye; ya (4) SEBI khud special permission de!",
+          csTrap:
+            "Two crucial numbers here: (1) Competing Offer deadline [Reg. 20(1)] = within 15 WORKING DAYS of the FIRST DPS; (2) Early completion of underlying acquisition during offer period [Reg. 22(2)] requires 100% CASH in Escrow + expiry of 21 working days from DPS!"
+        },
+        {
+          id: "sast-ch4-reg24-27-obligations",
+          chapter: "CH_IV",
+          regBadge: "Ch. IV | Reg. 24, 25, 26 & 27",
+          chapterTag: "Chapter IV • Obligations of Target Board, Acquirer, IDC & Manager",
+          title: "Standstill Obligations of Target Company, IDC Recommendation & Acquirer Restrictions [Reg. 24 to 27]",
+          statutoryText:
+            "Chapter IV freezes major corporate actions by the Target Company during the Offer Period without shareholder approval and mandates an independent committee recommendation to guide public shareholders.",
+          bullets: [
+            "<strong>Reg. 24 Directors of Target Company:</strong> During the Offer Period, NO person representing the acquirer or PACs shall be appointed as a director on the Board of the Target Company—<strong>UNLESS</strong> after expiry of <strong>15 working days</strong> from DPS, the acquirer deposits <strong>100% of the Open Offer consideration in CASH in the Escrow Account</strong>! Further, an existing director on Target Board who is an acquirer/PAC cannot participate or vote in any Board deliberations relating to the Open Offer.",
+            "<strong>Reg. 25 Obligations of Acquirer:</strong> Ensure firm financial arrangements before PA; ensure contents of PA, DPS, and LOF are true, fair, and adequate; <strong>2-Year Asset Alienation Bar [Reg. 25(2)]:</strong> Acquirer/PACs shall NOT alienate any material assets of the Target Company or its subsidiaries (outside ordinary course of business) for a period of <strong>2 YEARS</strong> after the Offer Period, unless intention was disclosed in PA/DPS or approved by <strong>Special Resolution via Postal Ballot</strong>.",
+            "<strong>Reg. 26 Obligations of Target Company & IDC Recommendation:</strong> During the Offer Period, Target Company Board CANNOT (without <strong>Special Resolution via Postal Ballot</strong>): (a) alienate material assets; (b) effect any material borrowings outside ordinary course; (c) issue or allot any authorized but unissued securities (except pending convertibles/ESOPs); (d) implement any buy-back or change capital structure; or (e) enter into/terminate material contracts. <strong>Independent Directors' Committee (IDC) [Reg. 26(6)-(7)]:</strong> Target Board MUST constitute a Committee of Independent Directors to provide written reasoned recommendations on the Open Offer—published at least <strong>2 WORKING DAYS before commencement of the Tendering Period</strong> in the same newspapers where DPS appeared!",
+            "<strong>Reg. 27 Obligations of Manager to the Open Offer:</strong> Ensure acquirer has firm financial resources before PA; verify contents of all offer documents; furnish Due Diligence Certificate to SEBI; ensure compliance with all regulations; and file final compliance report with SEBI within <strong>15 working days</strong> from expiry of tendering period."
+          ],
+          hinglishExample:
+            "Open Offer chalne ke dauran Target Company ka Board chupke se company ki zameen bech kar ya naye shares issue karke company ko khokhla nahi kar sakta [Reg. 26]—bina shareholders ke Special Resolution ke sab freeze rehta hai! Aur public shareholders ko sahi advice dene ke liye Target Company ke Independent Directors (IDC) Tendering Period khulne se kam se kam 2 working days pehle akhbar mein apna honest review chhapwate hain!",
+          csTrap:
+            "Compare the two '100% Cash in Escrow' thresholds: Appointing acquirer's director on Target Board [Reg. 24(1)] = 100% cash in escrow + 15 working days from DPS; Completing underlying share purchase [Reg. 22(2)] = 100% cash in escrow + 21 working days from DPS!"
+        },
+        {
+          id: "sast-ch5-reg28-31-disclosures",
+          chapter: "CH_V",
+          regBadge: "Ch. V | Reg. 28, 29, 30 & 31",
+          chapterTag: "Chapter V • Event-Based Shareholding Disclosures (5% / ±2%) & Promoter Encumbrance",
+          title: "Initial 5% & Creeping ±2% Disclosures [Reg. 29] and Promoter Encumbrance Disclosures [Reg. 31]",
+          statutoryText:
+            "Chapter V enforces market transparency through 2-working-day event-based disclosures for 5%+ shareholders and comprehensive encumbrance reporting by promoters.",
+          bullets: [
+            "<strong>Reg. 28 Scope of Chapter V:</strong> Applies to shares and convertible securities (warrants/FCDs/PCDs) carrying voting rights; encumbrance includes pledge, lien, non-disposal undertaking (NDU), or any covenant restricting free transferability.",
+            "<strong>Reg. 29(1) Initial 5% Disclosure:</strong> Any acquirer who acquires shares or voting rights in a Target Company which (taken together with shares/voting rights held by him and PACs) aggregates to <strong>5% or more (≥5%)</strong> of the shares/voting rights MUST disclose their aggregate shareholding and voting rights within <strong>2 WORKING DAYS</strong> of receipt of intimation of allotment or acquisition of shares to: (a) Every Stock Exchange where shares are listed, AND (b) Target Company at its Registered Office.",
+            "<strong>Reg. 29(2) Change of ±2% or More Disclosure:</strong> Any person (together with PACs) who already holds <strong>5% or more (≥5%)</strong> shares/voting rights MUST disclose every acquisition OR disposal of shares representing <strong>2% or more (±2%)</strong> of total shares/voting rights (even if such change causes shareholding to fall below 5%!) within <strong>2 WORKING DAYS</strong> to Stock Exchanges and Target Company. (Under SEBI System Driven Disclosures — SDD, depositories automate continuous tracking for listed companies).",
+            "<strong>Reg. 30 Continual Disclosures:</strong> Omitted/subsumed into automated System Driven Disclosures (SDD) by Depositories to reduce manual duplicate filings.",
+            "<strong>Reg. 31 Disclosure of Encumbered Shares by Promoters:</strong> Promoter of every Target Company MUST disclose details of shares encumbered by him or PACs, and any invocation or release of such encumbrance, within <strong>2 WORKING DAYS</strong> of creation/invocation/release to Stock Exchanges and Target Company. <strong>Detailed Reason Disclosure [Reg. 31(4)]:</strong> Promoter must declare annually (within 7 working days from end of FY) to Audit Committee & Stock Exchanges that they have not made any unreported encumbrance; furthermore, whenever combined encumbrance by Promoter + PACs equals or exceeds <strong>50% of their shareholding</strong> in the Target Company OR <strong>20% of the total share capital</strong> of the Target Company, detailed reasons and end-use of money must be disclosed within 2 working days!"
+          ],
+          hinglishExample:
+            "Shareholding disclosure [Reg. 29] ke 2 simple triggers yaad rakho: (1) Jis din tumhara total hissa 5% ya usse upar pahunche, 2 working days mein Stock Exchange aur Company ko batao [Reg. 29(1)]; (2) Ek baar 5% cross karne ke baad, jab bhi tumhara hissa 2% ya usse zyada badhe YA ghate (chahe 5.5% se ghat kar 3.2% hi kyun na ho jaaye!), 2 working days mein batana zaroori hai [Reg. 29(2)]!",
+          csTrap:
+            "Under Reg. 29(2), a disposal of ≥2% by a 5%+ holder MUST be disclosed even if the post-disposal shareholding falls BELOW 5%!"
+        },
+        {
+          id: "sast-ch6-8-reg32-35-penalties",
+          chapter: "CH_VI_VIII",
+          regBadge: "Ch. VI–VIII | Reg. 32, 33, 34, 35 & SEBI Act Sec. 15H",
+          chapterTag: "Chapters VI–VIII • SEBI Remedial Directions, Power to Relax & Heavy Penalties",
+          title: "SEBI Directions (Disinvestment/Disgorgement), Relaxation Power & Sec. 15H Penalties [Reg. 32 to 35]",
+          statutoryText:
+            "Chapters VI to VIII empower SEBI to issue restorative directions (including forced disinvestment and clawback of undue gains) and enforce hefty monetary penalties under Section 15H of the SEBI Act.",
+          bullets: [
+            "<strong>Reg. 32 Power to Issue Directions:</strong> Without prejudice to adjudication/prosecution, SEBI may in the interest of investors and securities market issue directions: (a) directing divestment/sale of shares acquired in violation of Regulations; (b) transferring shares/proceeds to Investor Protection and Education Fund (IPEF); (c) directing acquirer not to exercise voting or other rights attached to unlawfully acquired shares; (d) debarring acquirer/PACs from accessing capital market or dealing in securities; (e) directing acquirer to make a public announcement of an Open Offer along with payment of interest @ <strong>10% p.a.</strong> to shareholders who held shares on the trigger date!",
+            "<strong>Reg. 33 Power to Remove Difficulties:</strong> SEBI may issue clarifications/circulars to remove difficulties in interpretation or application of the Regulations.",
+            "<strong>Reg. 33A Power to Relax Strict Enforcement:</strong> SEBI may, for reasons recorded in writing, relax strict enforcement of any procedural requirement on application (non-refundable fee ₹1,00,000) in the interest of investors and development of securities market.",
+            "<strong>Reg. 34 & 35 Amendments & Repeal/Savings:</strong> Repeals the erstwhile SEBI (SAST) Regulations, 1997 while saving past actions and pending offers.",
+            "<strong>SEBI Act Section 15H (Penalty for Non-Disclosure of Acquisition of Shares and Takeovers):</strong> Failure to disclose aggregate shareholding/encumbrance, failure to make a Public Announcement of Open Offer, failure to make a Competitive Bid/Offer, or failure to make payment to shareholders attracts a statutory monetary penalty of <strong>not less than ₹10 Lakhs</strong> which may extend up to <strong>₹25 Crores OR THREE TIMES (3x) the amount of profits made out of such failure, whichever is HIGHER</strong>!"
+          ],
+          hinglishExample:
+            "Agar kisi ne chupke se 30% shares kharid liye aur Open Offer nahi diya, toh SEBI sirf fine hi nahi lagati—SEBI usse force kar sakti hai ki woh extra shares bech de, uske voting rights freeze kar sakti hai, aur use order de sakti hai ki ab Open Offer laao saath mein trigger date se aaj tak ka 10% p.a. interest bhi do [Reg. 32]! Aur SEBI Act Sec. 15H ke तहत ₹10 Lakh se lekar ₹25 Crore ya 3x profit tak ka heavy fine lag sakta hai!",
+          csTrap:
+            "Penalty under Section 15H of the SEBI Act for Takeover Code violations: Minimum ₹10 Lakhs up to HIGHER of ₹25 Crores or 3x profits made!"
+        }
+      ];
+
+      /* =========================================================================
+         4 COMPREHENSIVE REFERENCE MATRICES
+         ========================================================================= */
+      const matrix1Triggers = [
+        { trigger: "Initial Trigger [Reg. 3(1)]", threshold: "≥ 25% of voting rights (Acquirer + PACs)", offerSize: "Minimum 26% of Total Shares (as of 10th WD post tendering)", keyCondition: "Mandatory Open Offer; PA on same working day" },
+        { trigger: "Creeping Acquisition [Reg. 3(2)]", threshold: "Existing ≥25% (up to 75%); acquiring > 5% in a single FY", offerSize: "Minimum 26% of Total Shares", keyCondition: "Gross acquisitions counted; sales/disposals NOT netted off" },
+        { trigger: "Individual Breach [Reg. 3(3)]", threshold: "Individual crosses ≥25% or >5% in a FY", offerSize: "Minimum 26% of Total Shares", keyCondition: "Triggered even if collective PAC holding stays within limit" },
+        { trigger: "Acquisition of Control [Reg. 4]", threshold: "Direct or indirect acquisition of Control", offerSize: "Minimum 26% of Total Shares", keyCondition: "Triggered regardless of shareholding % (even 0%)" },
+        { trigger: "Deemed Direct Acquisition [Reg. 5(2)]", threshold: ">80% of NAV, Sales Turnover, OR Market Cap/EV of acquired entity", offerSize: "Minimum 26% of Total Shares", keyCondition: "Treated as Direct Acquisition (same-day PA); ≤80% = Reg. 5(1) Indirect" },
+        { trigger: "Voluntary Open Offer [Reg. 6]", threshold: "Existing ≥25% holder; no acquisition in preceding 52 weeks", offerSize: "Minimum 10% of Total Shares (capped at 75% MPS)", keyCondition: "6-month post-offer acquisition ban on acquirer & PACs" }
+      ];
+
+      const matrix2Timelines = [
+        { event: "Appointment of Category I Merchant Banker [Reg. 12]", timeline: "PRIOR to making Public Announcement (PA)", authority: "Must NOT be an associate of Acquirer" },
+        { event: "Public Announcement (PA) [Reg. 13 & 14]", timeline: "Same Working Day as agreement/trigger (4 WD for Reg. 5(1))", authority: "Stock Exchanges (same day); SEBI & Target Co. (within 1 WD)" },
+        { event: "Escrow Account Deposit [Reg. 17]", timeline: "At least 2 Working Days BEFORE DPS", authority: "25% up to ₹500 Cr + 10% above ₹500 Cr (Min 1% in CASH)" },
+        { event: "Detailed Public Statement (DPS) [Reg. 13(4) & 14(3)]", timeline: "Within 5 Working Days from PA date", authority: "1 English + 1 Hindi + 1 Regional Newspaper + SEBI/SE/Target" },
+        { event: "Draft Letter of Offer (DLOF) [Reg. 16(1)]", timeline: "Within 5 Working Days from DPS publication", authority: "Filed with SEBI along with prescribed non-refundable fee" },
+        { event: "Competing Offer Window [Reg. 20(1)]", timeline: "Within 15 Working Days from date of FIRST DPS", authority: "Rival bidder; aligns tendering closure with first offer" },
+        { event: "SEBI Observations & LOF Dispatch [Reg. 16(4) & 18(1)]", timeline: "SEBI comments in 15 WD -> LOF dispatched within 7 WD", authority: "Sent to all shareholders on Identified Date (10th WD pre-tendering)" },
+        { event: "IDC Recommendation & Upward Revision [Reg. 26 & 18]", timeline: "IDC: ≥2 WD before tendering; Revision: up to 1 WD before tendering", authority: "Published in same newspapers where DPS appeared" },
+        { event: "Tendering Period & Payment Settlement [Reg. 18(8)-(10)]", timeline: "Tendering: 10 Working Days; Payment: within 10 WD of closure", authority: "Delay in payment attracts 10% p.a. simple interest" }
+      ];
+
+      const matrix3Exemptions = [
+        { category: "Inter-Se Transfer [Reg. 10(1)(a)]", coverage: "Immediate relatives; Promoters (≥3 yrs); Holding/Subsidiary; PACs (≥3 yrs)", conditions: "Price ≤ 125% of 60-TD VWAP; 4 WD prior intimation [10(5)] + 4 WD post report [10(6)]" },
+        { category: "Invocation of Pledge [Reg. 10(1)(c)]", coverage: "Scheduled Commercial Banks & Public Financial Institutions (PFIs) ONLY", conditions: "NOT available to NBFCs, Mutual Funds, AIFs, or private lenders" },
+        { category: "NCLT Scheme of Arrangement [Reg. 10(1)(d)]", coverage: "Merger/demerger sanctioned by NCLT or competent authority", conditions: "If Target not directly involved: Cash < 25% AND ≥33% voting continuity" },
+        { category: "IBC Resolution Plan [Reg. 10(1)(da)]", coverage: "Acquisition pursuant to Resolution Plan approved under Sec. 31 of IBC", conditions: "Automatic exemption upon NCLT approval under IBC" },
+        { category: "Buy-Back Passive Breach [Reg. 10(4)(c)]", coverage: "Crossing 25% or 5% passively due to Target Company's Buy-Back", conditions: "Must reduce excess shareholding within 90 DAYS (unless SR via Postal Ballot passed)" },
+        { category: "SEBI Specific Exemption [Reg. 11]", coverage: "Case-specific exemption on equitable/commercial grounds", conditions: "Application + sworn affidavit + ₹5,00,000 non-refundable fee" }
+      ];
+
+      const matrix4Disclosures = [
+        { reg: "Reg. 29(1) Initial 5% Disclosure", trigger: "Acquirer + PACs reach ≥ 5% shares or voting rights", timeline: "Within 2 Working Days of allotment/acquisition", recipient: "Stock Exchanges & Target Company (Registered Office)" },
+        { reg: "Reg. 29(2) ±2% Change Disclosure", trigger: "5%+ holder acquires OR disposes ≥ 2% shares/voting rights", timeline: "Within 2 Working Days (even if holding drops below 5%)", recipient: "Stock Exchanges & Target Company (Automated via SDD)" },
+        { reg: "Reg. 31(1)-(2) Promoter Encumbrance", trigger: "Creation, invocation, or release of pledge/lien/NDU by Promoter/PAC", timeline: "Within 2 Working Days of event", recipient: "Stock Exchanges & Target Company" },
+        { reg: "Reg. 31(4) Annual & Detailed Encumbrance", trigger: "Annual declaration + Detailed reasons if encumbrance ≥50% of promoter holding or ≥20% of total capital", timeline: "Annual: within 7 WD of FY end; Detailed: within 2 WD", recipient: "Audit Committee of Target Co. & Stock Exchanges" }
+      ];
+
+      /* =========================================================================
+         22 ACTIVE-RECALL FLASHCARDS
+         ========================================================================= */
+      const flashcardsData = [
+        { id: "sast-fc-1", badge: "Reg. 3(1) & 3(2) • Triggers", question: "What are the two primary shareholding triggers for a mandatory Open Offer under Regulation 3?", answer: "(1) Reg. 3(1) Initial Trigger: Acquirer + PACs reaching ≥ 25% voting rights. (2) Reg. 3(2) Creeping Acquisition: Existing 25%+ holder (up to 75%) acquiring > 5% additional voting rights in a single financial year (on a GROSS basis, without netting off sales)." },
+        { id: "sast-fc-2", badge: "Reg. 2(1)(j) • Frequently Traded", question: "When are shares of a Target Company classified as 'Frequently Traded Shares' under Reg. 2(1)(j)?", answer: "When traded turnover on any stock exchange during the 12 calendar months preceding the calendar month of PA is AT LEAST 10% (≥10%) of the total number of shares of that class." },
+        { id: "sast-fc-3", badge: "Reg. 5(2) • Deemed Direct Acquisition", question: "When is an Indirect Acquisition treated as a 'Deemed Direct Acquisition' under Reg. 5(2)?", answer: "When proportionate Net Asset Value, Sales Turnover, OR Market Capitalization of the Indian listed Target Company exceeds 80% (>80%) of consolidated NAV, Sales Turnover, or Enterprise Value of the entity being acquired." },
+        { id: "sast-fc-4", badge: "Reg. 5A • Composite Delisting", question: "What happens if an acquirer launches a Composite Delisting + Open Offer under Reg. 5A and fails to reach the 90% delisting threshold?", answer: "The offer does NOT lapse—it automatically converts back into a mandatory Open Offer at the Open Offer Price, and shareholders receive an extra 5 working days to tender or withdraw shares." },
+        { id: "sast-fc-5", badge: "Reg. 6 • Voluntary Open Offer", question: "State the 4 mandatory conditions for making a Voluntary Open Offer under Regulation 6.", answer: "(1) Already hold ≥25% voting rights; (2) No acquisition in preceding 52 weeks; (3) No acquisition during offer period outside offer; (4) Minimum 10% offer size (capped at 75% MPS) + 6-month post-offer acquisition ban." },
+        { id: "sast-fc-6", badge: "Reg. 7(1) • Offer Size Date", question: "As of which exact date is the 26% minimum Open Offer size calculated under Regulation 7(1)?", answer: "26% of Total Shares of the Target Company as of the 10th WORKING DAY FROM THE CLOSURE OF THE TENDERING PERIOD (including all potential convertibles/ESOPs maturing up to that date)." },
+        { id: "sast-fc-7", badge: "Reg. 8(2) • Offer Price", question: "Name the 4 price benchmarks for Frequently Traded Shares in a Direct Acquisition under Reg. 8(2).", answer: "Highest of: (1) Highest negotiated price under triggering agreement; (2) 52-week VWAP paid by acquirer/PACs; (3) 26-week HIGHEST price paid by acquirer/PACs; (4) 60-trading-day market VWAP preceding PA." },
+        { id: "sast-fc-8", badge: "Reg. 9(5) • Mandatory Cash Option", question: "When must an acquirer offering listed shares/debt instruments mandatorily provide a 100% CASH option to public shareholders?", answer: "Whenever the acquirer or PACs have acquired shares carrying > 10% voting rights for CASH during the 52 weeks immediately preceding the PA date." },
+        { id: "sast-fc-9", badge: "Reg. 10(1)(a) • Inter-Se Transfer", question: "What are the 3 key conditions for claiming automatic Open Offer exemption on an inter-se transfer between promoters or immediate relatives?", answer: "(1) Promoters/PACs must be disclosed as such for at least 3 YEARS (not needed for immediate relatives); (2) Price ≤ 125% of 60-trading-day VWAP; (3) Prior intimation to Stock Exchanges at least 4 WORKING DAYS before transfer [Reg. 10(5)]." },
+        { id: "sast-fc-10", badge: "Reg. 10(1)(c) • Pledge Trap", question: "Which lenders enjoy automatic Open Offer exemption upon invocation of pledged shares under Reg. 10(1)(c)?", answer: "ONLY Scheduled Commercial Banks and Public Financial Institutions (PFIs). NBFCs, Mutual Funds, and AIFs are NOT exempt and must make an Open Offer if pledge invocation crosses 25%." },
+        { id: "sast-fc-11", badge: "Reg. 10(4)(c) • Buy-Back Breach", question: "Within how many days must a shareholder pare down passive excess shareholding caused by a Target Company's Buy-Back to retain exemption?", answer: "Within 90 DAYS from the closure of the buy-back offer (unless shareholders passed a Special Resolution via Postal Ballot approving the specific increase)." },
+        { id: "sast-fc-12", badge: "Reg. 13–16 • Offer Timelines", question: "State the exact working-day deadlines for PA, DPS, DLOF, SEBI comments, and LOF dispatch.", answer: "PA: Same working day; DPS: within 5 WD of PA; DLOF to SEBI: within 5 WD of DPS; SEBI comments: 15 WD; Final LOF dispatch: within 7 WD of SEBI comments." },
+        { id: "sast-fc-13", badge: "Reg. 17 • Escrow Slabs & Cash", question: "What are the Escrow Account deposit slabs and the mandatory cash requirement under Regulation 17?", answer: "25% of consideration up to ₹500 Crores + 10% on balance above ₹500 Crores (deposited ≥2 WD before DPS). Even if Bank Guarantee/securities are furnished, AT LEAST 1% of total consideration MUST be deposited in CASH." },
+        { id: "sast-fc-14", badge: "Reg. 17(10) • Escrow Forfeiture", question: "How is a forfeited Escrow Account distributed upon acquirer default under Reg. 17(10)(e)?", answer: "Distributed equally in 3 parts: 1/3rd to Target Company, 1/3rd to SEBI's Investor Protection and Education Fund (IPEF), and 1/3rd pro-rata to accepting public shareholders." },
+        { id: "sast-fc-15", badge: "Reg. 18 • Tendering & Payment", question: "What is the duration of the Tendering Period, the deadline for upward revision, and the deadline for paying shareholders?", answer: "Tendering Period: 10 working days; Upward revision: up to 1 working day BEFORE tendering starts; Payment to shareholders: within 10 working days from closure of tendering period (else 10% p.a. interest)." },
+        { id: "sast-fc-16", badge: "Reg. 20 • Competing Offer", question: "Within how many working days of the first DPS can a rival acquirer launch a Competing Offer?", answer: "Within 15 WORKING DAYS from the date of the Detailed Public Statement (DPS) made by the first acquirer." },
+        { id: "sast-fc-17", badge: "Reg. 22(2) & 24(1) • 100% Cash Escrow", question: "When can an acquirer complete the underlying share acquisition or appoint directors on the Target Board BEFORE the Offer Period ends?", answer: "Only if 100% of consideration is deposited in CASH in Escrow AND: (a) 15 working days from DPS have elapsed (for appointing directors under Reg. 24); or (b) 21 working days from DPS have elapsed (for completing underlying acquisition under Reg. 22)." },
+        { id: "sast-fc-18", badge: "Reg. 23 • Withdrawal Grounds", question: "Name the 4 narrow statutory grounds on which an Open Offer can be withdrawn under Regulation 23(1).", answer: "(1) Disclosed statutory approvals refused; (2) Individual acquirer dies; (3) Disclosed condition in agreement not met for reasons outside acquirer's control; (4) SEBI-permitted exceptional circumstances." },
+        { id: "sast-fc-19", badge: "Reg. 25(2) • Asset Alienation Bar", question: "For how long after the Offer Period is the acquirer barred from alienating material assets of the Target Company without a Special Resolution?", answer: "For 2 YEARS after the Offer Period (unless intention was disclosed upfront in PA and DPS or approved by Special Resolution via Postal Ballot)." },
+        { id: "sast-fc-20", badge: "Reg. 26(6) • IDC Recommendation", question: "When must the Independent Directors' Committee (IDC) of the Target Company publish its reasoned recommendation on the Open Offer?", answer: "At least 2 WORKING DAYS before the commencement of the Tendering Period, in the same newspapers where the DPS was published." },
+        { id: "sast-fc-21", badge: "Reg. 29 & 31 • Disclosures", question: "State the disclosure thresholds and timelines under Reg. 29(1), Reg. 29(2), and Reg. 31(4).", answer: "Reg. 29(1): ≥5% holding (within 2 WD); Reg. 29(2): ±2% change by a 5%+ holder (within 2 WD); Reg. 31(4): Detailed reasons if promoter encumbrance ≥50% of promoter holding OR ≥20% of total share capital (within 2 WD)." },
+        { id: "sast-fc-22", badge: "SEBI Act Sec. 15H • Penalties", question: "What is the monetary penalty prescribed under Section 15H of the SEBI Act for Takeover Code violations?", answer: "Minimum ₹10 Lakhs, extending up to ₹25 Crores OR 3 TIMES (3x) the amount of profits made out of such failure, whichever is HIGHER." }
+      ];
+
+      /* =========================================================================
+         15 CS PROFESSIONAL SCENARIO MCQS WITH EASY HINGLISH EXPLANATIONS
+         ========================================================================= */
+      const quizData = [
+        {
+          id: "sast-q1",
+          tag: "Reg. 3(2) • Gross Creeping Acquisition Rule",
+          scenario: "The Promoter Group of Sunrise Foods Ltd. held 42% voting rights on April 1, 2026. During FY 2026–27, they purchased 3.5% shares in May 2026, sold 2.5% shares in August 2026, and purchased 2.2% shares in January 2027 (net increase = 3.2%, bringing holding to 45.2%).",
+          question: "Did the Promoter Group trigger a mandatory Open Offer under Regulation 3(2)?",
+          options: [
+            "No, because net increase in shareholding during FY 2026–27 is only 3.2%, which is below 5%",
+            "Yes, because under Reg. 3(2) Explanation (i), GROSS acquisitions alone are counted without netting off intermittent sales (3.5% + 2.2% = 5.7% > 5%)",
+            "No, because total holding is still below 50%",
+            "Only if SEBI issues a specific notice"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 3(2) mein beche hue shares minus nahi hote! Promoter ne saal bhar mein total 3.5% + 2.2% = 5.7% shares kharide hain (Gross basis), jo 5% limit se zyada hai—isliye Open Offer dena padega!"
+        },
+        {
+          id: "sast-q2",
+          tag: "Reg. 3(3) • Individual Breach Within PAC",
+          scenario: "Mr. A (18%) and Mrs. A (6%) are spouses and Promoters of Metro Ltd. (collective holding = 24%). Mr. A acquires 8% additional shares from the open market while Mrs. A sells 7% shares on the same day, keeping their collective holding at 25%—wait: Mr. A individually reaches 26% while Mrs. A drops to 0% (collective = 26%, or say Mr. A had 18%, Mrs. A had 6%, Mr. A buys 7.5% -> 25.5% while Mrs. A sells 7.5% -> 0%, collective stays 24%!).",
+          question: "Assuming collective holding stays at 24% while Mr. A individually crosses 25.5%, is an Open Offer triggered?",
+          options: [
+            "No, because collective PAC holding is 24% (below 25%)",
+            "Yes, under Regulation 3(3), whenever ANY individual person's shareholding crosses 25% (or >5% in a FY), an Open Offer is triggered even if collective PAC holding remains below 25%",
+            "No, because transfers/trades involving spouses are automatically exempt",
+            "Only if Mr. A crosses 50%"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 3(3) ka seedha rule hai: Poori team (PAC) ka total chahe 25% se neeche rahe, lekin agar team ke kisi EK member ka akela hissa 25% cross kar gaya, toh Open Offer dena padega!"
+        },
+        {
+          id: "sast-q3",
+          tag: "Reg. 5(2) • Deemed Direct Acquisition",
+          scenario: "GlobalCorp (Singapore) holds 55% equity in Zenith India Ltd. (a listed Indian company). Zenith India Ltd. accounts for 84% of GlobalCorp's consolidated Net Asset Value and 86% of its Enterprise Value. Acquirer X signs an agreement on Monday to buy 100% of GlobalCorp.",
+          question: "When must Acquirer X make the Public Announcement (PA) for Zenith India Ltd.?",
+          options: [
+            "Within 4 working days from Monday under Reg. 5(1)",
+            "On the SAME WORKING DAY (Monday) under Reg. 5(2), because Zenith India exceeds 80% of GlobalCorp's NAV/EV, making it a Deemed Direct Acquisition",
+            "Within 5 working days from Monday",
+            "No Open Offer is required because the deal happened in Singapore"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Kyunki Indian listed company (Zenith India) ka hissa foreign parent ke NAV aur EV mein 80% se zyada (84% & 86%) hai, isliye Reg. 5(2) ke तहत yeh 'Deemed Direct Acquisition' hai—aur iska PA usi din (Monday) karna zaroori hai!"
+        },
+        {
+          id: "sast-q4",
+          tag: "Reg. 5A • Composite Delisting Failure",
+          scenario: "Alpha Ltd. launches a Composite Open Offer + Delisting Offer under Reg. 5A with an Open Offer Price of ₹400 and an Indicative Delisting Price of ₹480. At the close of bidding, valid bids bring Alpha Ltd.'s holding to 83% (short of the 90% delisting threshold).",
+          question: "What is the legal consequence of failing to reach 90% under Regulation 5A?",
+          options: [
+            "The entire Open Offer stands cancelled and all shares are returned",
+            "The offer automatically reverts to a mandatory Open Offer at ₹400 per share, and public shareholders get an additional 5 working days to tender or withdraw shares",
+            "Alpha Ltd. must delist at ₹480 anyway",
+            "Alpha Ltd. must wait 12 months before accepting any shares"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 5A ka 'Combo Offer' fail-safe hai: agar 90% nahi mila toh delisting cancel ho jaati hai, lekin Open Offer ₹400 par automatically chalu ho jaata hai aur shareholders ko 5 working days ka extra time milta hai!"
+        },
+        {
+          id: "sast-q5",
+          tag: "Reg. 6 • Voluntary Open Offer",
+          scenario: "Promoter P holds 34% in Apex Ltd. P bought 1% shares from the market 4 months ago. Now P wants to make a Voluntary Open Offer for 12% shares under Regulation 6.",
+          question: "Is Promoter P eligible to make a Voluntary Open Offer under Regulation 6?",
+          options: [
+            "Yes, because P holds more than 25% and 12% is above the 10% minimum size",
+            "No, because Regulation 6(1) strictly bars a Voluntary Open Offer if the acquirer or PACs acquired ANY shares during the preceding 52 WEEKS without attracting an Open Offer",
+            "Yes, if P increases the offer size to 15%",
+            "Yes, after paying ₹5,00,000 fee to SEBI"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 6 ka chhota 10% Voluntary Open Offer lane ke liye pichhle 52 hafton (1 saal) mein ek bhi share nahi kharida hona chahiye! Kyunki P ne 4 mahine pehle 1% shares kharide the, ab woh Reg. 6 use nahi kar sakta!"
+        },
+        {
+          id: "sast-q6",
+          tag: "Reg. 8(2) • Offer Price Calculation",
+          scenario: "For a frequently traded Target Company, the negotiated SPA price is ₹310, 52-week VWAP paid by acquirer is ₹295, 26-week highest price paid by acquirer is ₹325, and 60-trading-day market VWAP is ₹305.",
+          question: "What is the minimum Open Offer Price under Regulation 8(2)?",
+          options: [
+            "₹310 (negotiated SPA price)",
+            "₹325 (the highest among all 4 statutory benchmarks—specifically the 26-week highest price paid by the acquirer)",
+            "₹305 (60-trading-day market VWAP)",
+            "₹308.75 (average of all 4 prices)"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 8(2) mein chaaron benchmarks (₹310, ₹295, ₹325, ₹305) mein se jo SABSE ZYADA ('Highest') hota hai, wahi minimum Offer Price banta hai—yaani ₹325!"
+        },
+        {
+          id: "sast-q7",
+          tag: "Reg. 10(1)(c) • Pledge Invocation by NBFC",
+          scenario: "StarFin NBFC Ltd. (a registered NBFC, not a Scheduled Commercial Bank or PFI) lent ₹50 Crores to the promoter of Orbit Ltd. against a pledge of 28% equity shares of Orbit Ltd. Upon loan default, StarFin NBFC invokes the pledge and gets the 28% shares transferred to its demat account.",
+          question: "Is StarFin NBFC Ltd. exempt from making an Open Offer under Regulation 10(1)(c)?",
+          options: [
+            "Yes, because pledge invocation in ordinary course of lending is always exempt",
+            "No, because Regulation 10(1)(c) grants exemption ONLY to Scheduled Commercial Banks and Public Financial Institutions (PFIs)—an NBFC crossing 25% on pledge invocation MUST make an Open Offer",
+            "Yes, if it sells the shares within 90 days",
+            "Yes, because it is registered with RBI"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Yeh CS exam ka sabse classic trap hai! Pledge invocation par exemption [Reg. 10(1)(c)] sirf Scheduled Commercial Banks aur PFIs ko milti hai—NBFCs ko nahi! Isliye StarFin NBFC ko Open Offer dena padega!"
+        },
+        {
+          id: "sast-q8",
+          tag: "Reg. 10(1)(a) • Inter-Se Transfer Price Cap",
+          scenario: "Two promoters of Nova Ltd. (disclosed as promoters for the last 5 years) wish to execute an inter-se transfer of 12% shares. The 60-trading-day VWAP of Nova Ltd. is ₹200 per share, and they agree to transfer at ₹260 per share.",
+          question: "Can they claim automatic exemption under Regulation 10(1)(a) at ₹260 per share?",
+          options: [
+            "Yes, because both are promoters for more than 3 years",
+            "No, because ₹260 is 130% of the ₹200 VWAP, violating the strict 125% ceiling (max exempt price = ₹250) under the Proviso to Reg. 10(1)(a)",
+            "Yes, if they give 4 working days prior intimation",
+            "Yes, because inter-se transfers have no price cap"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Reg. 10(1)(a) mein inter-se transfer ka price pichhle 60 trading days ke average (₹200) ke 125% (yaani ₹250) se zyada nahi ho sakta! ₹260 rakhne par exemption khatam ho jaayegi!"
+        },
+        {
+          id: "sast-q9",
+          tag: "Reg. 10(4)(c) • Buy-Back Passive Breach",
+          scenario: "Investor K held 24% voting rights in Prism Ltd. Prism Ltd. completed a Buy-Back of shares from public shareholders, which passively pushed Investor K's voting rights to 26.5% without K acquiring any shares. No Special Resolution via Postal Ballot was passed for this increase.",
+          question: "How can Investor K avoid making a mandatory Open Offer under Regulation 10(4)(c)?",
+          options: [
+            "Do nothing, since passive increases never trigger an Open Offer",
+            "Reduce his shareholding below 25% within 90 DAYS from the closure of the buy-back offer",
+            "Reduce his shareholding within 12 months",
+            "File Form BEN-1 with ROC"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Buy-back ki wajah se bina kharide 25% cross ho jaaye toh Reg. 10(4)(c) ke तहत 90 DIN ke andar extra shares bech kar wapas 25% ke neeche aana padta hai, warna Open Offer lag jaayega!"
+        },
+        {
+          id: "sast-q10",
+          tag: "Reg. 17 • Escrow Deposit & Mandatory Cash",
+          scenario: "Acquirer M launches an Open Offer with total consideration payable of ₹700 Crores and decides to furnish a Bank Guarantee from a Scheduled Commercial Bank for the entire escrow requirement.",
+          question: "Compute the total Escrow requirement AND the mandatory minimum CASH deposit under Regulation 17:",
+          options: [
+            "Total Escrow = ₹175 Crores; Mandatory Cash = ₹0 (100% Bank Guarantee allowed)",
+            "Total Escrow = ₹145 Crores (25% of ₹500 Cr = ₹125 Cr + 10% of ₹200 Cr = ₹20 Cr), AND Mandatory Cash = ₹7 Crores (1% of total ₹700 Cr consideration)",
+            "Total Escrow = ₹70 Crores; Mandatory Cash = ₹7 Crores",
+            "Total Escrow = ₹145 Crores; Mandatory Cash = ₹1.45 Crores"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Calculation dekho: Pehle ₹500 Cr par 25% = ₹125 Cr + bache ₹200 Cr par 10% = ₹20 Cr -> Total Escrow = ₹145 Cr! Aur total offer ₹700 Cr ka 1% = ₹7 Cr CASH mein jama karna compulsory hai chahe Bank Guarantee hi kyun na do!"
+        },
+        {
+          id: "sast-q11",
+          tag: "Reg. 17(10)(e) • Escrow Forfeiture Split",
+          scenario: "An acquirer defaults in paying public shareholders after the Tendering Period closes, and SEBI forfeits the ₹30 Crore Escrow Account.",
+          question: "How is the forfeited ₹30 Crore distributed under Regulation 17(10)(e)?",
+          options: [
+            "₹30 Crores goes entirely to SEBI IPEF",
+            "₹10 Crores (1/3rd) to Target Company, ₹10 Crores (1/3rd) to SEBI IPEF, and ₹10 Crores (1/3rd) pro-rata to shareholders who accepted the Open Offer",
+            "₹15 Crores to Target Company and ₹15 Crores to Stock Exchange",
+            "₹30 Crores returned to the acquirer after penalty deduction"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Forfeited escrow ke 3 barabar tukde hote hain [Reg. 17(10)(e)]: 1/3rd Target Company ko, 1/3rd SEBI IPEF ko, aur 1/3rd un shareholders ko jinhone apne shares tender kiye the!"
+        },
+        {
+          id: "sast-q12",
+          tag: "Reg. 20 • Competing Offer Timeline",
+          scenario: "Acquirer A publishes its Public Announcement on May 1 and Detailed Public Statement (DPS) on May 8. Rival Acquirer B wants to launch a Competing Offer for the same Target Company.",
+          question: "Within what statutory period from May 8 (DPS date) must Rival Acquirer B make its Public Announcement?",
+          options: [
+            "Within 5 working days from May 8",
+            "Within 15 WORKING DAYS from May 8 (the date of the first DPS) under Regulation 20(1)",
+            "At any time before the Tendering Period closes",
+            "Within 30 calendar days from May 1"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Pehle acquirer ka akhbar mein DPS aane ke 15 WORKING DAYS ke andar hi doosra buyer 'Competing Offer' la sakta hai [Reg. 20(1)]—uske baad nahi!"
+        },
+        {
+          id: "sast-q13",
+          tag: "Reg. 23 • Withdrawal of Open Offer",
+          scenario: "After publishing the DPS for an Open Offer, the stock market crashes by 35% and the acquirer discovers undisclosed tax litigation in the Target Company, making the acquisition commercially unviable.",
+          question: "Can the acquirer withdraw the Open Offer on grounds of market crash and commercial unviability under Regulation 23?",
+          options: [
+            "Yes, if the Merchant Banker certifies commercial unviability",
+            "No, under Regulation 23(1) and the Nirma Industries Supreme Court principle, economic unviability or market fall is NOT a ground for withdrawal; only 4 narrow statutory grounds are permitted",
+            "Yes, by forfeiting 10% of escrow",
+            "Yes, with Target Board approval"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Market gir jaana ya deal mehengi padna withdrawal ka ground nahi hai [Reg. 23]! Sirf 4 narrow grounds (statutory approval refused, individual buyer death, pre-disclosed agreement condition failed outside control, ya SEBI special permission) par hi withdrawal ho sakta hai!"
+        },
+        {
+          id: "sast-q14",
+          tag: "Reg. 26(6) • IDC Recommendation Timeline",
+          scenario: "The Tendering Period for an Open Offer is scheduled to open on Thursday, October 15, 2026 (all days are working days).",
+          question: "By what latest date must the Independent Directors' Committee (IDC) of the Target Company publish its reasoned recommendation?",
+          options: [
+            "On Thursday, October 15, 2026",
+            "At least 2 WORKING DAYS before commencement of the Tendering Period (i.e., on or before Tuesday, October 13, 2026) under Reg. 26(7)",
+            "Within 5 working days after Tendering Period closes",
+            "Along with the Public Announcement"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Tendering Period khulne se kam se kam 2 WORKING DAYS pehle Independent Directors' Committee (IDC) ko akhbar mein apni recommendation chhapwani hoti hai [Reg. 26(7)]!"
+        },
+        {
+          id: "sast-q15",
+          tag: "Reg. 29(2) • Disposal Below 5%",
+          scenario: "Investor Z held 6.2% shares in Falcon Ltd. On Tuesday, Investor Z sold 2.4% shares on the stock exchange, reducing his holding to 3.8%.",
+          question: "Must Investor Z file a disclosure under Regulation 29(2) even though his post-sale holding dropped below 5%?",
+          options: [
+            "No, because post-sale shareholding is now below 5%",
+            "Yes, under Regulation 29(2), any person holding ≥5% who acquires or disposes of 2% or more shares MUST disclose within 2 working days even if the change takes their holding below 5%",
+            "Only at the end of the financial year",
+            "Only if Investor Z is a Promoter"
+          ],
+          correct: 1,
+          explanation: "Easy Hinglish Logic: Jab aap pehle se 5%+ holder ho aur 2% ya usse zyada shares bechte ho (2.4% >= 2%), toh chahe aapka hissa 5% se neeche (3.8%) hi kyun na aa jaaye, 2 working days mein disclosure dena mandatory hai [Reg. 29(2)]!"
+        }
+      ];
+
+      /* =========================================================================
+         HELPER & RENDER FUNCTIONS
+         ========================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateHeaderStats() {
+        const pill = document.getElementById("statsPill");
+        const fill = document.getElementById("headerProgressFill");
+        const label = document.getElementById("headerProgressLabel");
+        const pct = Math.round((state.studied.length / cardsData.length) * 100);
+
+        if (pill) {
+          pill.innerHTML =
+            "<span>" +
+            cardsData.length +
+            ' Cards</span><span>•</span><span class="star-count">★ ' +
+            state.starred.length +
+            ' Starred</span><span>•</span><span class="studied-count">✓ ' +
+            state.studied.length +
+            "/" +
+            cardsData.length +
+            ' Reviewed</span><span>•</span><span>Quiz ' +
+            state.quizScore +
+            "/" +
+            quizData.length +
+            "</span>";
+        }
+        if (fill) fill.style.width = pct + "%";
+        if (label) label.textContent = pct + "% Reviewed";
+      }
+
+      function getFilteredCards() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+        return cardsData.filter(function (item) {
+          const matchChapter = activeChapter === "ALL" || item.chapter === activeChapter;
+          const matchStar = activeTab !== "STARRED" || state.starred.indexOf(item.id) !== -1;
+          const matchUnreviewed =
+            activeTab !== "CARDS" || !state.unreviewedOnly || state.studied.indexOf(item.id) === -1;
+
+          const corpus = (
+            item.regBadge +
+            " " +
+            item.chapterTag +
+            " " +
+            item.title +
+            " " +
+            item.statutoryText +
+            " " +
+            item.bullets.join(" ") +
+            " " +
+            item.hinglishExample +
+            " " +
+            item.csTrap
+          ).toLowerCase();
+          const matchSearch = !query || corpus.indexOf(query) !== -1;
+          return matchChapter && matchStar && matchUnreviewed && matchSearch;
+        });
+      }
+
+      function toggleStar(id) {
+        const idx = state.starred.indexOf(id);
+        if (idx !== -1) state.starred.splice(idx, 1);
+        else state.starred.push(id);
+        saveState();
+        render();
+      }
+
+      function clearAllStars() {
+        state.starred = [];
+        saveState();
+        render();
+      }
+
+      function toggleStudied(id) {
+        const idx = state.studied.indexOf(id);
+        if (idx !== -1) state.studied.splice(idx, 1);
+        else state.studied.push(id);
+        saveState();
+        render();
+      }
+
+      function toggleFlashcardMastered(id) {
+        const idx = state.flashcardMastered.indexOf(id);
+        if (idx !== -1) state.flashcardMastered.splice(idx, 1);
+        else state.flashcardMastered.push(id);
+        saveState();
+        render();
+      }
+
+      function toggleCollapse(id) {
+        const idx = state.collapsed.indexOf(id);
+        if (idx !== -1) state.collapsed.splice(idx, 1);
+        else state.collapsed.push(id);
+        saveState();
+        render();
+      }
+
+      function expandAllCards() {
+        state.collapsed = [];
+        saveState();
+        render();
+      }
+
+      function collapseAllCards() {
+        state.collapsed = cardsData.map(function (c) {
+          return c.id;
+        });
+        saveState();
+        render();
+      }
+
+      function answerQuiz(qId, chosenIndex, correctIndex) {
+        if (state.quizAnswers[qId] !== undefined) return;
+        state.quizAnswers[qId] = chosenIndex;
+        if (chosenIndex === correctIndex) state.quizScore += 1;
+        saveState();
+        render();
+      }
+
+      function resetQuiz() {
+        state.quizAnswers = {};
+        state.quizScore = 0;
+        saveState();
+        render();
+      }
+
+      function setTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        render();
+      }
+
+      function renderCardHtml(item, allowCollapse) {
+        const starred = state.starred.indexOf(item.id) !== -1;
+        const studied = state.studied.indexOf(item.id) !== -1;
+        const isCollapsed = allowCollapse && state.collapsed.indexOf(item.id) !== -1;
+
+        return (
+          '<article class="study-card ' +
+          (starred ? "is-starred " : "") +
+          (studied ? "is-mastered" : "") +
+          '">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(item.regBadge) +
+          "</span>" +
+          '<span class="chapter-badge">' +
+          escapeHtml(item.chapterTag) +
+          "</span>" +
+          (studied ? '<span class="mastered-badge">✓ Reviewed</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title">' +
+          escapeHtml(item.title) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (studied ? "mastered" : "") +
+          '" data-master-id="' +
+          escapeHtml(item.id) +
+          '" title="Mark / Unmark as Reviewed">' +
+          (studied ? "✓" : "○") +
+          "</button>" +
+          '<button type="button" class="star-btn ' +
+          (starred ? "starred" : "") +
+          '" data-star-id="' +
+          escapeHtml(item.id) +
+          '" title="Star / Unstar for Revision">★</button>' +
+          "</div>" +
+          "</div>" +
+          '<p class="statutory-text">' +
+          escapeHtml(item.statutoryText) +
+          "</p>" +
+          (allowCollapse
+            ? '<button type="button" class="toggle-details-btn" data-collapse-id="' +
+              escapeHtml(item.id) +
+              '">' +
+              (isCollapsed ? "▸ Expand Rules, Easy Hinglish Example & Exam Trap" : "▾ Collapse Details") +
+              "</button>"
+            : "") +
+          '<div class="collapsible-body ' +
+          (isCollapsed ? "collapsed" : "") +
+          '">' +
+          '<div class="section-label">Detailed Statutory Rules &amp; Nuances</div>' +
+          '<ul class="detail-list">' +
+          item.bullets
+            .map(function (b) {
+              return "<li>" + b + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          '<div class="hinglish-box">' +
+          '<div class="hinglish-box-title">💡 Easy Hinglish Example</div>' +
+          escapeHtml(item.hinglishExample) +
+          "</div>" +
+          '<div class="cs-trap-box"><strong>CS Exam &amp; Practical Trap:</strong> ' +
+          escapeHtml(item.csTrap) +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      }
+
+      function getFlashcardDeck() {
+        const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const filtered = flashcardsData.filter(function (fc) {
+          if (!query) return true;
+          return (fc.badge + " " + fc.question + " " + fc.answer).toLowerCase().indexOf(query) !== -1;
+        });
+
+        if (!state.shuffledOrder || !state.shuffledOrder.length) return filtered;
+        const map = {};
+        filtered.forEach(function (c) {
+          map[c.id] = c;
+        });
+        const ordered = [];
+        state.shuffledOrder.forEach(function (id) {
+          if (map[id]) {
+            ordered.push(map[id]);
+            delete map[id];
+          }
+        });
+        Object.keys(map).forEach(function (id) {
+          ordered.push(map[id]);
+        });
+        return ordered;
+      }
+
+      function renderSlides() {
+        const deck = getFlashcardDeck();
+        if (!deck.length) {
+          return '<div class="empty-state">No flashcards match your current search filter.</div>';
+        }
+        if (state.slideIndex >= deck.length) state.slideIndex = 0;
+        if (state.slideIndex < 0) state.slideIndex = deck.length - 1;
+        const current = deck[state.slideIndex];
+        const isMastered = state.flashcardMastered.indexOf(current.id) !== -1;
+        const pct = Math.round(((state.slideIndex + 1) / deck.length) * 100);
+
+        const bodyHtml = state.slideRevealed
+          ? '<div class="hinglish-box" style="margin-top:14px;">' +
+            '<div class="hinglish-box-title">✓ Statutory Answer &amp; Takeover Rule</div>' +
+            escapeHtml(current.answer) +
+            "</div>"
+          : '<div class="flashcard-recall-mask">' +
+            '<div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Active Recall Mode: Recall the exact Regulation, threshold, or timeline before flipping!</div>' +
+            '<button type="button" class="reveal-btn" id="revealSlideBtn">Flip Card / Reveal Answer</button>' +
+            "</div>";
+
+        return (
+          '<div class="slide-shell">' +
+          "<div>" +
+          '<div class="slide-top-toolbar">' +
+          '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Active Recall Deck (' +
+          deck.length +
+          ' Cards • <span style="color:var(--green);">' +
+          state.flashcardMastered.length +
+          " Mastered</span>)</span>" +
+          '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="reset-btn" id="shuffleDeckBtn">⇄ Shuffle Deck</button>' +
+          (state.shuffledOrder ? '<button type="button" class="reset-btn" id="resetOrderBtn">Reset Order</button>' : "") +
+          "</div>" +
+          "</div>" +
+          '<div class="slide-progress-bar"><div class="slide-progress-fill" style="width:' +
+          pct +
+          '%"></div></div>' +
+          '<article class="study-card ' +
+          (isMastered ? "is-mastered" : "") +
+          '" style="margin-bottom:0;">' +
+          '<div class="card-header">' +
+          "<div>" +
+          '<div class="badge-row">' +
+          '<span class="reg-badge">' +
+          escapeHtml(current.badge) +
+          "</span>" +
+          (isMastered ? '<span class="mastered-badge">✓ Mastered</span>' : "") +
+          "</div>" +
+          '<h2 class="card-title" style="font-size:1.05rem;">' +
+          escapeHtml(current.question) +
+          "</h2>" +
+          "</div>" +
+          '<div class="card-actions">' +
+          '<button type="button" class="master-btn ' +
+          (isMastered ? "mastered" : "") +
+          '" data-fc-master-id="' +
+          escapeHtml(current.id) +
+          '" title="Toggle Mastered">' +
+          (isMastered ? "✓ Mastered" : "Mark Mastered") +
+          "</button>" +
+          "</div>" +
+          "</div>" +
+          bodyHtml +
+          "</article>" +
+          "</div>" +
+          '<div class="slide-controls">' +
+          '<button type="button" class="slide-nav-btn" id="prevSlideBtn" ' +
+          (state.slideIndex === 0 ? "disabled" : "") +
+          ">← Previous</button>" +
+          '<div class="slide-counter">Card ' +
+          (state.slideIndex + 1) +
+          " of " +
+          deck.length +
+          "</div>" +
+          '<button type="button" class="slide-nav-btn primary" id="nextSlideBtn" ' +
+          (state.slideIndex === deck.length - 1 ? "disabled" : "") +
+          ">Next →</button>" +
+          "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderMatrix() {
+        const m1 = matrix1Triggers
+          .map(function (r) {
+            return "<tr><td><strong>" + escapeHtml(r.trigger) + "</strong></td><td><strong>" + escapeHtml(r.threshold) + "</strong></td><td>" + escapeHtml(r.offerSize) + "</td><td>" + escapeHtml(r.keyCondition) + "</td></tr>";
+          })
+          .join("");
+
+        const m2 = matrix2Timelines
+          .map(function (r) {
+            return "<tr><td><strong>" + escapeHtml(r.event) + "</strong></td><td><strong>" + escapeHtml(r.timeline) + "</strong></td><td>" + escapeHtml(r.authority) + "</td></tr>";
+          })
+          .join("");
+
+        const m3 = matrix3Exemptions
+          .map(function (r) {
+            return "<tr><td><strong>" + escapeHtml(r.category) + "</strong></td><td>" + escapeHtml(r.coverage) + "</td><td><strong>" + escapeHtml(r.conditions) + "</strong></td></tr>";
+          })
+          .join("");
+
+        const m4 = matrix4Disclosures
+          .map(function (r) {
+            return "<tr><td><strong>" + escapeHtml(r.reg) + "</strong></td><td>" + escapeHtml(r.trigger) + "</td><td><strong>" + escapeHtml(r.timeline) + "</strong></td><td>" + escapeHtml(r.recipient) + "</td></tr>";
+          })
+          .join("");
+
+        return (
+          '<div class="matrix-section-title">Matrix 1: Open Offer Trigger Thresholds &amp; Minimum Offer Sizes</div>' +
+          '<div class="table-container"><table><thead><tr><th>Trigger Type</th><th>Statutory Threshold</th><th>Minimum Offer Size</th><th>Key Condition &amp; Nuance</th></tr></thead><tbody>' +
+          m1 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Matrix 2: Complete Open Offer Process &amp; Working-Day Timelines</div>' +
+          '<div class="table-container"><table><thead><tr><th>Stage / Compliance Action</th><th>Statutory Timeline</th><th>Authority / Key Rule</th></tr></thead><tbody>' +
+          m2 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Matrix 3: Open Offer Exemptions &amp; Strict Pre/Post Conditions</div>' +
+          '<div class="table-container"><table><thead><tr><th>Exemption Provision</th><th>Who / What is Covered</th><th>Mandatory Conditions &amp; Traps</th></tr></thead><tbody>' +
+          m3 +
+          "</tbody></table></div>" +
+          '<div class="matrix-section-title">Matrix 4: Chapter V Shareholding &amp; Promoter Encumbrance Disclosures</div>' +
+          '<div class="table-container"><table><thead><tr><th>Regulation</th><th>Trigger Event</th><th>Filing Timeline</th><th>Recipient</th></tr></thead><tbody>' +
+          m4 +
+          "</tbody></table></div>"
+        );
+      }
+
+      function renderQuiz() {
+        const answeredCount = Object.keys(state.quizAnswers).length;
+        const headerHtml =
+          '<div class="quiz-banner">' +
+          "<div><strong>CS Professional SAST Scenario Quiz:</strong> " +
+          state.quizScore +
+          " / " +
+          quizData.length +
+          " Correct (" +
+          answeredCount +
+          " of " +
+          quizData.length +
+          " attempted)</div>" +
+          '<button type="button" class="reset-btn danger" id="resetQuizBtn">Reset Quiz Progress</button>' +
+          "</div>";
+
+        const cardsHtml = quizData
+          .map(function (q, idx) {
+            const chosen = state.quizAnswers[q.id];
+            const optionsHtml = q.options
+              .map(function (opt, optIdx) {
+                let cls = "option-btn";
+                if (chosen !== undefined) {
+                  if (optIdx === q.correct) cls += " correct";
+                  else if (optIdx === chosen) cls += " wrong";
+                }
+                return (
+                  '<button type="button" class="' +
+                  cls +
+                  '" data-qid="' +
+                  escapeHtml(q.id) +
+                  '" data-opt="' +
+                  optIdx +
+                  '" data-ans="' +
+                  q.correct +
+                  '" ' +
+                  (chosen !== undefined ? "disabled" : "") +
+                  ">" +
+                  String.fromCharCode(65 + optIdx) +
+                  ". " +
+                  escapeHtml(opt) +
+                  "</button>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="study-card">' +
+              '<div class="badge-row"><span class="reg-badge">Caselet ' +
+              (idx + 1) +
+              " of " +
+              quizData.length +
+              '</span><span class="chapter-badge">' +
+              escapeHtml(q.tag) +
+              "</span></div>" +
+              '<div class="scenario-box"><strong>Facts / Scenario:</strong> ' +
+              escapeHtml(q.scenario) +
+              "</div>" +
+              '<div class="quiz-question">' +
+              escapeHtml(q.question) +
+              "</div>" +
+              optionsHtml +
+              (chosen !== undefined ? '<div class="explanation-box">' + escapeHtml(q.explanation) + "</div>" : "") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        return headerHtml + cardsHtml;
+      }
+
+      function render() {
+        const main = document.getElementById("appMain");
+        if (!main) return;
+
+        if (activeTab === "MATRIX") {
+          main.innerHTML = renderMatrix();
+          return;
+        }
+
+        if (activeTab === "QUIZ") {
+          main.innerHTML = renderQuiz();
+          const resetBtn = document.getElementById("resetQuizBtn");
+          if (resetBtn) resetBtn.addEventListener("click", resetQuiz);
+          main.querySelectorAll(".option-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              answerQuiz(
+                btn.getAttribute("data-qid"),
+                parseInt(btn.getAttribute("data-opt"), 10),
+                parseInt(btn.getAttribute("data-ans"), 10)
+              );
+            });
+          });
+          return;
+        }
+
+        if (activeTab === "SLIDES") {
+          main.innerHTML = renderSlides();
+          const revealBtn = document.getElementById("revealSlideBtn");
+          const prevBtn = document.getElementById("prevSlideBtn");
+          const nextBtn = document.getElementById("nextSlideBtn");
+          const shuffleBtn = document.getElementById("shuffleDeckBtn");
+          const resetOrderBtn = document.getElementById("resetOrderBtn");
+
+          if (revealBtn) {
+            revealBtn.addEventListener("click", function () {
+              state.slideRevealed = true;
+              saveState();
+              render();
+            });
+          }
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+              if (state.slideIndex > 0) {
+                state.slideIndex -= 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+              const deck = getFlashcardDeck();
+              if (state.slideIndex < deck.length - 1) {
+                state.slideIndex += 1;
+                state.slideRevealed = false;
+                saveState();
+                render();
+              }
+            });
+          }
+          if (shuffleBtn) {
+            shuffleBtn.addEventListener("click", function () {
+              const ids = flashcardsData.map(function (c) {
+                return c.id;
+              });
+              for (let i = ids.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = ids[i];
+                ids[i] = ids[j];
+                ids[j] = tmp;
+              }
+              state.shuffledOrder = ids;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          if (resetOrderBtn) {
+            resetOrderBtn.addEventListener("click", function () {
+              state.shuffledOrder = null;
+              state.slideIndex = 0;
+              state.slideRevealed = false;
+              saveState();
+              render();
+            });
+          }
+          main.querySelectorAll("[data-fc-master-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-fc-master-id");
+              if (id) toggleFlashcardMastered(id);
+            });
+          });
+          return;
+        }
+
+        const filtered = getFilteredCards();
+
+        if (!filtered.length) {
+          main.innerHTML =
+            '<div class="empty-state">' +
+            (activeTab === "STARRED"
+              ? "No starred SAST cards yet. Tap ★ on any card to bookmark it for quick revision."
+              : "No matching regulations or Hinglish examples found for your current search/filter.") +
+            "</div>";
+          return;
+        }
+
+        const barHtml =
+          activeTab === "STARRED"
+            ? '<div class="result-bar"><span>★ ' +
+              filtered.length +
+              ' Starred SAST Cards</span><div class="toolbar-actions"><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button><button type="button" class="reset-btn danger" id="clearStarsBtn">Clear All Stars</button></div></div>'
+            : '<div class="result-bar"><span>Showing ' +
+              filtered.length +
+              " of " +
+              cardsData.length +
+              ' SAST Study Cards (Chapters I–VIII)</span><div class="toolbar-actions"><button type="button" class="reset-btn ' +
+              (state.unreviewedOnly ? "active-filter" : "") +
+              '" id="toggleUnreviewedBtn">' +
+              (state.unreviewedOnly ? "✓ Showing Unreviewed Only" : "Filter: Unreviewed Only") +
+              '</button><button type="button" class="reset-btn" id="expandAllBtn">Expand All</button><button type="button" class="reset-btn" id="collapseAllBtn">Collapse All</button></div></div>';
+
+        main.innerHTML =
+          barHtml +
+          filtered
+            .map(function (item) {
+              return renderCardHtml(item, true);
+            })
+            .join("");
+
+        const clearStarsBtn = document.getElementById("clearStarsBtn");
+        const expandAllBtn = document.getElementById("expandAllBtn");
+        const collapseAllBtn = document.getElementById("collapseAllBtn");
+        const toggleUnreviewedBtn = document.getElementById("toggleUnreviewedBtn");
+
+        if (clearStarsBtn) clearStarsBtn.addEventListener("click", clearAllStars);
+        if (expandAllBtn) expandAllBtn.addEventListener("click", expandAllCards);
+        if (collapseAllBtn) collapseAllBtn.addEventListener("click", collapseAllCards);
+        if (toggleUnreviewedBtn) {
+          toggleUnreviewedBtn.addEventListener("click", function () {
+            state.unreviewedOnly = !state.unreviewedOnly;
+            saveState();
+            render();
+          });
+        }
+
+        main.querySelectorAll(".star-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-star-id");
+            if (id) toggleStar(id);
+          });
+        });
+
+        main.querySelectorAll(".master-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-master-id");
+            if (id) toggleStudied(id);
+          });
+        });
+
+        main.querySelectorAll(".toggle-details-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-collapse-id");
+            if (id) toggleCollapse(id);
+          });
+        });
+      }
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.getElementById("chapterSelect").addEventListener("change", function (e) {
+        activeChapter = e.target.value;
+        state.slideIndex = 0;
+        state.slideRevealed = false;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (activeTab !== "SLIDES") return;
+        const deck = getFlashcardDeck();
+        if (!deck.length) return;
+        if (e.key === "ArrowRight" && state.slideIndex < deck.length - 1) {
+          state.slideIndex += 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        } else if (e.key === "ArrowLeft" && state.slideIndex > 0) {
+          state.slideIndex -= 1;
+          state.slideRevealed = false;
+          saveState();
+          render();
+        }
+      });
+
+      updateHeaderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
